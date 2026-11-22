@@ -1,0 +1,10 @@
+name: CERT C with selected rules excluded
+
+queries:
+  - advanced-security/cert-c-coding-standards
+
+query-filters:
+  - exclude:
+      id: c/cert/cast-char-before-converting-to-larger-sizes
+  - exclude:
+      id: c/cert/free-memory-when-no-longer-needed-cert
