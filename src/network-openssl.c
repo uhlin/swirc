@@ -49,19 +49,19 @@
 #pragma message("No atomics")
 #endif
 
-STRING g_ca_file = NULL;
+STRING			 g_ca_file = NULL;
 
-static SSL_CTX *ssl_ctx = NULL;
-static SSL *ssl = NULL;
+static SSL_CTX		*ssl_ctx = NULL;
+static SSL		*ssl = NULL;
 
-static volatile bool ssl_object_is_null = true;
+static volatile bool	 ssl_object_is_null = true;
 
 #if defined(UNIX)
-static pthread_once_t	init_done = PTHREAD_ONCE_INIT;
-static pthread_mutex_t	ssl_obj_mtx;
+static pthread_once_t	 init_done = PTHREAD_ONCE_INIT;
+static pthread_mutex_t	 ssl_obj_mtx;
 #elif defined(WIN32)
-static init_once_t	init_done = ONCE_INITIALIZER;
-static HANDLE		ssl_obj_mtx;
+static init_once_t	 init_done = ONCE_INITIALIZER;
+static HANDLE		 ssl_obj_mtx;
 #endif
 
 #if OPENSSL_VERSION_NUMBER >= 0x10100000L
