@@ -33,7 +33,8 @@ jobs:
       uses: github/codeql-action/init@v4
       with:
         languages: ${{ matrix.language }}
-        queries: security-extended,security-and-quality
+        config-file: ./.github/codeql/custom-cert-c.yml
+        # queries: security-extended,security-and-quality
 
     - run: |
         sudo apt-get update
