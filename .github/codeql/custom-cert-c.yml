@@ -1,6 +1,6 @@
 name: CERT C with selected rules excluded
 
-queries:
+packs:
   - advanced-security/cert-c-coding-standards
 
 query-filters:
