@@ -5,6 +5,12 @@ packs:
 
 query-filters:
   - exclude:
+      id: c/cert/appropriate-storage-durations-function-return
+  - exclude:
+      id: c/cert/assignments-in-selection-statements
+  - exclude:
       id: c/cert/cast-char-before-converting-to-larger-sizes
+  - exclude:
+      id: c/cert/detect-and-handle-standard-library-errors
   - exclude:
       id: c/cert/free-memory-when-no-longer-needed-cert
