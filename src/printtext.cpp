@@ -249,10 +249,10 @@ static pthread_mutex_t	vprinttext_mutex;
 static HANDLE		vprinttext_mutex;
 #endif
 
-static struct ptext_colorMap_tag {
+static struct ptext_colormap_tag {
 	short int	color;
 	attr_t		at;
-} ptext_colorMap[] = {
+} ptext_colormap[] = {
 	{ COLOR_WHITE,   A_BOLD   },
 	{ COLOR_BLACK,   A_NORMAL },
 	{ COLOR_BLUE,    A_NORMAL },
@@ -604,18 +604,18 @@ check_for_part5(wchar_t **bufp, char *bg)
 }
 
 static void
-map_color(short int *inout, const short int i, const short int colorMap_size,
+map_color(short int *inout, const short int i, const short int colormap_size,
     attr_t *attr_out)
 {
 	switch (*inout) {
 	case COLOR_BLACK:
-		if (ptext_colorMap[i % colorMap_size].at == A_BOLD) {
+		if (ptext_colormap[i % colormap_size].at == A_BOLD) {
 			*inout = GREY;
 			*attr_out = A_NORMAL;
 		}
 		break;
 	case COLOR_WHITE:
-		if (ptext_colorMap[i % colorMap_size].at == A_NORMAL) {
+		if (ptext_colormap[i % colormap_size].at == A_NORMAL) {
 			*inout = LIGHT_GREY;
 			*attr_out = A_NORMAL;
 		}
@@ -639,27 +639,27 @@ void
 printtext_set_color(WINDOW *win, bool *is_color, short int num1, short int num2)
 {
 	attr_t		attr = 0xff;
-	const auto	num_colorMap_entries =
+	const auto	num_colormap_entries =
 			    static_cast<short int>(COLORS >= 256 ?
-			    ARRAY_SIZE(ptext_colorMap) : 16);
+			    ARRAY_SIZE(ptext_colormap) : 16);
 	short int	fg, bg, resolved_pair;
 
 	sw_assert(num1 >= 0);
 
-	fg = ptext_colorMap[num1 % num_colorMap_entries].color;
+	fg = ptext_colormap[num1 % num_colormap_entries].color;
 	if (num2 < 0)
 		bg = -1;
 	else
-		bg = ptext_colorMap[num2 % num_colorMap_entries].color;
+		bg = ptext_colormap[num2 % num_colormap_entries].color;
 
 	if (COLORS >= 16 && can_change_color()) {
-		map_color(&fg, num1, num_colorMap_entries, &attr);
+		map_color(&fg, num1, num_colormap_entries, &attr);
 		if (num2 >= 0)
-			map_color(&bg, num2, num_colorMap_entries, &attr);
+			map_color(&bg, num2, num_colormap_entries, &attr);
 	}
 
 	if (attr != A_NORMAL)
-		attr = ptext_colorMap[num1 % num_colorMap_entries].at;
+		attr = ptext_colormap[num1 % num_colormap_entries].at;
 
 	if ((resolved_pair = color_pair_find(fg, bg)) == -1) {
 		WCOLOR_SET(win, 0);
