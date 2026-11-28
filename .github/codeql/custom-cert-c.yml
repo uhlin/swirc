@@ -10,4 +10,13 @@ query-filters:
         - c/cert/assignments-in-selection-statements
         - c/cert/cast-char-before-converting-to-larger-sizes
         - c/cert/detect-and-handle-standard-library-errors
+        - c/cert/do-not-attempt-to-modify-string-literals
+        - c/cert/do-not-declare-or-define-a-reserved-identifier
+        - c/cert/do-not-dereference-null-pointers
+        - c/cert/do-not-modify-constant-objects
+        - c/cert/expr-shiftedby-negative-or-greater-precision-operand
         - c/cert/free-memory-when-no-longer-needed-cert
+        - c/cert/incompatible-function-declarations
+        - c/cert/library-function-argument-out-of-bounds
+        - c/cert/signed-integer-overflow
+        - c/cert/strings-has-sufficient-space-for-the-null-terminator
