@@ -133,6 +133,12 @@ bool_true(const char *str)
 }
 
 bool
+end_of_file(FILE *fp)
+{
+	return (feof(fp) || ferror(fp));
+}
+
+bool
 getval_strtol(const char *str, const long int lo, const long int hi,
     long int *val)
 {

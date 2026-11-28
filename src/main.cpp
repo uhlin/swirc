@@ -298,7 +298,8 @@ view_version()
 			 * input too big
 			 */
 
-			while (c = getchar(), c != '\n' && c != EOF)
+			while (c = getchar(), c != '\n' &&
+			    (c != EOF || !end_of_file(stdin)))
 				/* discard */;
 		} else if (strings_match(trim(answer), "y") ||
 		    strings_match(answer, "Y")) {

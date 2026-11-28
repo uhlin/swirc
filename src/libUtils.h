@@ -27,6 +27,7 @@ FILE	*fopen_exit_on_error(const char *path, const char *mode);
 FILE	*xfopen(const char *path, const char *mode);
 bool	 bool_false(const char *str);
 bool	 bool_true(const char *str);
+bool	 end_of_file(FILE *) NONNULL;
 bool	 getval_strtol(const char *str, const long int lo, const long int hi,
 	     long int *val) NONNULL;
 bool	 size_to_int_v2(const size_t, int *);
