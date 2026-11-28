@@ -26,3 +26,4 @@ query-filters:
         - c/cert/library-function-argument-out-of-bounds
         - c/cert/signed-integer-overflow
         - c/cert/strings-has-sufficient-space-for-the-null-terminator
+        - c/cert/unsigned-integer-operations-wrap-around
