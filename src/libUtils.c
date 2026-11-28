@@ -150,7 +150,10 @@ getval_strtol(const char *str, const long int lo, const long int hi,
 	errno = 0;
 	*val = strtol(str, NULL, 10);
 
-	if (errno != 0 || (*val < lo || *val > hi)) {
+	if (errno == ERANGE && (*val == LONG_MAX || *val == LONG_MIN)) {
+		*val = 0;
+		return false;
+	} else if ((*val < lo || *val > hi) || errno != 0) {
 		*val = 0;
 		return false;
 	}
