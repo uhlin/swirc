@@ -201,7 +201,8 @@ prompt_for_decryption(const char *str)
 
 			puts(_("input too big"));
 
-			while (c = getchar(), c != '\n' && c != EOF)
+			while (c = getchar(), c != '\n' &&
+			    (c != EOF || !end_of_file(stdin)))
 				/* discard */;
 
 			continue;

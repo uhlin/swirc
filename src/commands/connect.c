@@ -218,7 +218,8 @@ shouldConnectUsingPassword(void)
 
 			puts(_("input too big"));
 
-			while (c = getchar(), c != '\n' && c != EOF)
+			while (c = getchar(), c != '\n' &&
+			    (c != EOF || !end_of_file(stdin)))
 				/* discard */;
 		} else if (strings_match(trim(answer), "") ||
 		    strings_match(answer, "y") || strings_match(answer, "Y")) {
@@ -279,7 +280,8 @@ get_password(void)
 
 			puts(_("input too big"));
 
-			while (c = getchar(), c != '\n' && c != EOF)
+			while (c = getchar(), c != '\n' &&
+			    (c != EOF || !end_of_file(stdin)))
 				/* discard */;
 		} else if (strings_match(trim(pass), "")) {
 			;
@@ -326,7 +328,8 @@ get_server_v2(PIRC_SERVER ptr, const size_t size, const char *hdr)
 
 			puts(_("input too big"));
 
-			while (c = getchar(), c != '\n' && c != EOF)
+			while (c = getchar(), c != '\n' &&
+			    (c != EOF || !end_of_file(stdin)))
 				/* discard */;
 		} else if (xsscanf(ans, "%d", &srvno) != 1 || srvno < 0 ||
 		    srvno > i) {
