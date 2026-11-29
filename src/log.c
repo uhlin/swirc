@@ -139,10 +139,12 @@ log_get_path(const char *server_host, const char *label)
 {
 	char			*cp, *label_copy, *path;
 	int			 c = 'X';
+	long int		 lval = 0;
 	size_t			 num_illegal = 0;
 	static const size_t	 maxlabel = 20;
 
-	if (server_host == NULL || label == NULL || g_log_dir == NULL)
+	if (server_host == NULL || label == NULL || g_log_dir == NULL ||
+	    !getval_strtol(get_logtype(label), 1, 6, &lval))
 		return NULL;
 
 	label_copy = sw_strdup(label);
@@ -178,7 +180,7 @@ log_get_path(const char *server_host, const char *label)
 	realloc_strcat(&path, get_logtype(label));
 	realloc_strcat(&path, "-");
 
-	switch (strtol(get_logtype(label), NULL, 10)) {
+	switch (lval) {
 	case 1:
 		realloc_strcat(&path, "console");
 		break;
