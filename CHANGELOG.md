@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
   hard disk.
 - Fixed building on OpenBSD/sparc64 vers >= 8.0. Contributed by
   [Kurt Mosiejczuk](https://github.com/kmosiejczuk)  --  thanks!
+- Fixed non-portable end of file checks (FIO34-C).
 - Fixed hardcoded function names (in error messages).
 - Fixed hidden declarations.
 - Fixed possibly unsafe integer conversions. Multiple occurrences.
