@@ -29,6 +29,7 @@
 
 #include "common.h"
 
+#include <climits>
 #include <clocale>
 #include <cwctype>
 #include <stdexcept>
@@ -674,16 +675,24 @@ printtext_set_color(WINDOW *win, bool *is_color, short int num1, short int num2)
 static void
 init_numbers(CSTRING fg, CSTRING bg, short int &num1, short int &num2)
 {
-	struct integer_context intctx("term_background", 0, 15, 1);
+	long int		lval[2] = { 0, 0 };
+	struct integer_context	intctx("term_background", 0, 15, 1);
 
-	num1 = static_cast<short int>(strtol(fg, nullptr, 10));
-
-	if (!isEmpty(bg))
-		num2 = static_cast<short int>(strtol(bg, nullptr, 10));
-	else if (isEmpty(bg) && theme_bool("term_use_default_colors", true))
-		num2 = -1;
+	if (getval_strtol(fg, 0, SHRT_MAX, &lval[0]))
+		num1 = static_cast<short int>(lval[0]);
 	else
+		num1 = 0;
+
+	if (!isEmpty(bg)) {
+		if (getval_strtol(bg, 0, SHRT_MAX, &lval[1]))
+			num2 = static_cast<short int>(lval[1]);
+		else
+			num2 = -1;
+	} else if (isEmpty(bg) && theme_bool("term_use_default_colors", true)) {
+		num2 = -1;
+	} else {
 		num2 = static_cast<short int>(theme_integer(&intctx));
+	}
 }
 
 /**
