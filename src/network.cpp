@@ -764,8 +764,9 @@ allocate_buffer()
 static int
 icb(int &bytes_received, struct network_recv_context *ctx, STRING recvbuf)
 {
-	char	array[10] = { '\0' };
-	int	length, ret;
+	char		array[10] = { '\0' };
+	int		length, ret;
+	long int	lval = 0;
 
 	ret = snprintf(array, ARRAY_SIZE(array), "%d",
 	    static_cast<unsigned char>(recvbuf[0]));
@@ -774,10 +775,13 @@ icb(int &bytes_received, struct network_recv_context *ctx, STRING recvbuf)
 		err_log(ENOBUFS, "%s", __func__);
 		(void) atomic_swap_bool(&g_connection_lost, true);
 		return ERR;
+	} else if (!getval_strtol(array, 0, UCHAR_MAX, &lval)) {
+		err_log(ERANGE, "%s", __func__);
+		(void) atomic_swap_bool(&g_connection_lost, true);
+		return ERR;
 	}
 
-	length = static_cast<int>(strtol(array, nullptr, 10));
-	sw_assert(length >= 0 && length <= UCHAR_MAX);
+	length = static_cast<int>(lval);
 
 	if ((bytes_received = net_recv(ctx, recvbuf, length)) == -1) {
 		(void) atomic_swap_bool(&g_connection_lost, true);
