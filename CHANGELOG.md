@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file.
 - Changed the program to output its uptime right before exit.
 - Changed the program to output the ICB/IRC start and stop time.
 - Did code improvements.
+- Ensured that division and remainder ops do not result in
+  divide-by-zero errors (INT33-C).
 - Enumerated the dirs and files, starting from 0, in the output of
   multiple commands, commands which are used to list contents on the
   hard disk.
