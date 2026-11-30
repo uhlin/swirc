@@ -3,6 +3,8 @@ name: CERT C with selected rules excluded
 packs:
   - advanced-security/cert-c-coding-standards
 
+# VERY high false positive ratio.
+# (Therefore many rules are excluded.)
 query-filters:
   - exclude:
       id:
