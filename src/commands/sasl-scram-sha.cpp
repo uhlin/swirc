@@ -36,6 +36,8 @@
 #include <stdexcept>
 #include <string>
 
+#include <climits>
+
 #include <openssl/evp.h>
 #include <openssl/hmac.h>
 
@@ -214,8 +216,9 @@ static int
 get_sfm_components(CSTRING msg, unsigned char **salt, int *saltlen,
     int *iter)
 {
-	STRING	 decoded_msg = nullptr;
-	bool	 ok = false;
+	STRING		decoded_msg = nullptr;
+	bool		ok = false;
+	long int	lval = 0;
 
 	*salt = nullptr;
 	*saltlen = 0;
@@ -266,10 +269,10 @@ get_sfm_components(CSTRING msg, unsigned char **salt, int *saltlen,
 
 		cp += 3;
 
-		if (!is_numeric(cp))
-			throw std::runtime_error("iteration count not numeric");
+		if (!getval_strtol(cp, 0, INT_MAX, &lval))
+			throw std::runtime_error("long vaule error");
 
-		*iter = static_cast<int>(strtol(cp, nullptr, 10));
+		*iter = static_cast<int>(lval);
 		ok = true;
 	} catch (const std::runtime_error &e) {
 		delete[] *salt;
