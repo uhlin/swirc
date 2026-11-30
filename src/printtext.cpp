@@ -608,6 +608,9 @@ static void
 map_color(short int *inout, const short int i, const short int colormap_size,
     attr_t *attr_out)
 {
+	if (colormap_size <= 0)
+		sw_assert_not_reached();
+
 	switch (*inout) {
 	case COLOR_BLACK:
 		if (ptext_colormap[i % colormap_size].at == A_BOLD) {

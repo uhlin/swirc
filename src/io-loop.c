@@ -352,10 +352,11 @@ get_num_cols(void)
 static int
 get_num_rows(void)
 {
-	int num_cols;
-	static const int num_cmds = (int) ARRAY_SIZE(cmds);
+	int			num_cols;
+	static const int	num_cmds = (int) ARRAY_SIZE(cmds);
 
-	num_cols = get_num_cols();
+	if ((num_cols = get_num_cols()) <= 0)
+		sw_assert_not_reached();
 
 	return ((num_cmds / num_cols) +
 		(num_cmds % num_cols));
