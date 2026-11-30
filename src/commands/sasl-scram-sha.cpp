@@ -270,7 +270,7 @@ get_sfm_components(CSTRING msg, unsigned char **salt, int *saltlen,
 		cp += 3;
 
 		if (!getval_strtol(cp, 0, INT_MAX, &lval))
-			throw std::runtime_error("long vaule error");
+			throw std::runtime_error("long value error");
 
 		*iter = static_cast<int>(lval);
 		ok = true;
