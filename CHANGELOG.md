@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - Added option `ftp_cipher_suite` (string).
 - Added option `ftp_secure` (bool).
 - Added option `ftp_ssl_reuse` (bool). Defaults to yes.
+- Added safe `time_t` conversions.
 - Added `strtol()` error checking. Multiple occurrences.
 - Changed the program to output its uptime right before exit.
 - Changed the program to output the ICB/IRC start and stop time.
