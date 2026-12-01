@@ -43,6 +43,7 @@
 #include "../printtext.h"
 #include "../strHand.h"
 #include "../theme.h"
+#include "../time-limits.h"
 
 #include "channel.h"
 #include "i18n.h"
@@ -1090,8 +1091,11 @@ event_topic_chg(struct irc_message_compo *compo)
 void
 event_topic_creator(struct irc_message_compo *compo)
 {
-	PRINTTEXT_CONTEXT	ctx;
-	STRING			string_copy = nullptr;
+	PRINTTEXT_CONTEXT	 ctx;
+	STRING			 string_copy = nullptr;
+	char			*ep;
+	long long		 llval = 0;
+	time_t			 timestamp = 0;
 
 	try {
 		CSTRING		channel, creator, time_str;
@@ -1123,11 +1127,19 @@ event_topic_creator(struct irc_message_compo *compo)
 
 		if ((ctx.window = window_by_label(channel)) == nullptr)
 			throw std::runtime_error("window lookup error");
-		else if (!is_numeric(time_str))
-			throw std::runtime_error("expected numeric string");
 
-		const auto timestamp = static_cast<time_t>(strtol(time_str,
-		    nullptr, 10));
+		errno = 0;
+		llval = strtoll(time_str, &ep, 10);
+
+		if (time_str[0] == '\0' || *ep != '\0')
+			throw std::runtime_error("not a number");
+		else if (errno == ERANGE &&
+		    (llval == LLONG_MAX || llval == LLONG_MIN))
+			throw std::runtime_error("out of range");
+		else if (llval < g_time_min || llval > g_time_max)
+			throw std::runtime_error("out of time limits");
+		else
+			timestamp = static_cast<time_t>(llval);
 
 #if defined(UNIX)
 		if (localtime_r(&timestamp, &result) == nullptr)
