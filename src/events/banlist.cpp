@@ -39,6 +39,7 @@
 #include "../printtext.h"
 #include "../strHand.h"
 #include "../theme.h"
+#include "../time-limits.h"
 
 #include "banlist.h"
 
@@ -68,13 +69,16 @@ get_mask(const char *mask)
 static void
 feeds_written_4(PPRINTTEXT_CONTEXT ctx, char *params)
 {
-	CSTRING		channel, mask, issuer, seconds;
-	CSTRING		issuer_name, issuer_userhost;
-	auto		state1	  = const_cast<STRING>("");
-	auto		state2	  = const_cast<STRING>("");
-	char		buf[500]  = { '\0' };
-	char		tbuf[100] = { '\0' };
-	struct tm	result	  = { 0 };
+	CSTRING		 channel, mask, issuer, seconds;
+	CSTRING		 issuer_name, issuer_userhost;
+	auto		 state1	       = const_cast<STRING>("");
+	auto		 state2	       = const_cast<STRING>("");
+	char		*ep;
+	char		 buf[500]      = { '\0' };
+	char		 tbuf[100]     = { '\0' };
+	long long	 llval	       = 0;
+	struct tm	 result	       = { 0 };
+	time_t		 date_of_issue = 0;
 
 	/* recipient */
 	(void) strtok_r(params, "\n", &state1);
@@ -89,8 +93,19 @@ feeds_written_4(PPRINTTEXT_CONTEXT ctx, char *params)
 		throw std::runtime_error("unable to get seconds");
 	else if (sw_strcpy(buf, issuer, ARRAY_SIZE(buf)) != 0)
 		throw std::runtime_error("cannot copy issuer");
-	else if (!is_numeric(seconds))
+
+	errno = 0;
+	llval = strtoll(seconds, &ep, 10);
+
+	if (seconds[0] == '\0' || *ep != '\0')
 		throw std::runtime_error("seconds not a number");
+	else if (errno == ERANGE &&
+	    (llval == LLONG_MAX || llval == LLONG_MIN))
+		throw std::runtime_error("out of range");
+	else if (llval < g_time_min || llval > g_time_max)
+		throw std::runtime_error("out of time limits");
+	else
+		date_of_issue = static_cast<time_t>(llval);
 
 	if ((ctx->window = window_by_label(channel)) == nullptr)
 		ctx->window = g_status_window;
@@ -98,9 +113,6 @@ feeds_written_4(PPRINTTEXT_CONTEXT ctx, char *params)
 		throw std::runtime_error("unable to get issuer name");
 	if ((issuer_userhost = strtok_r(nullptr, "!", &state2)) == nullptr)
 		issuer_userhost = "";
-
-	const auto date_of_issue = static_cast<time_t>(strtol(seconds, nullptr,
-	    10));
 
 #if defined(UNIX)
 	if (localtime_r(&date_of_issue, &result) == nullptr)
