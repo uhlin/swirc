@@ -63,17 +63,14 @@ static void
 do_work(volatile struct readline_session_context *ctx, const wchar_t *cmd,
     CSTRING s)
 {
-	const size_t	cmdlen = wcslen(cmd);
-	const size_t	slen = strlen(s);
-	size_t		i;
-	wint_t		wc;
-
 	while (ctx->numins != 0)
 		readline_handle_backspace(ctx);
-	for (i = 0; i < cmdlen; i++)
-		readline_handle_key_exported(ctx, cmd[i]);
-	for (i = 0; i < slen; i++) {
-		if ((wc = btowc(s[i])) != WEOF)
+	for (const wchar_t *wcp = cmd; *wcp != L'\0'; wcp++)
+		readline_handle_key_exported(ctx, *wcp);
+	for (const char *cp = s; *cp != '\0'; cp++) {
+		wint_t wc;
+
+		if ((wc = btowc(*cp)) != WEOF)
 			readline_handle_key_exported(ctx, wc);
 	}
 }
