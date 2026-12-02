@@ -165,7 +165,7 @@ event_whoReply(struct irc_message_compo *compo)
 
 	try {
 		CSTRING token[8] = { nullptr };
-		auto state = const_cast<STRING>("");
+		auto	state	 = const_cast<STRING>("");
 
 		if (strFeed(compo->params, 8) != 8)
 			throw std::runtime_error("strFeed");
