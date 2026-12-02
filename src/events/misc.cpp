@@ -201,13 +201,13 @@ event_channelCreatedWhen(struct irc_message_compo *compo)
 	PRINTTEXT_CONTEXT	ctx;
 
 	try {
-		CSTRING		 channel, seconds;
-		auto		 state		  = const_cast<STRING>("");
-		char		*ep;
-		char		 tbuf[100]	  = { '\0' };
-		long long	 llval		  = 0;
-		struct tm	 result		  = { 0 };
-		time_t		 date_of_creation = 0;
+		CSTRING		channel, seconds;
+		auto		ep		 = const_cast<STRING>("");
+		auto		state		 = const_cast<STRING>("");
+		char		tbuf[100]	 = { '\0' };
+		long long	llval		 = 0;
+		struct tm	result		 = { 0 };
+		time_t		date_of_creation = 0;
 
 		printtext_context_init(&ctx, g_active_window, TYPE_SPEC1, true);
 

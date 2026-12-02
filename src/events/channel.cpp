@@ -1091,18 +1091,18 @@ event_topic_chg(struct irc_message_compo *compo)
 void
 event_topic_creator(struct irc_message_compo *compo)
 {
-	PRINTTEXT_CONTEXT	 ctx;
-	STRING			 string_copy = nullptr;
-	char			*ep;
-	long long		 llval = 0;
-	time_t			 timestamp = 0;
+	PRINTTEXT_CONTEXT	ctx;
+	STRING			string_copy = nullptr;
 
 	try {
 		CSTRING		channel, creator, time_str;
 		CSTRING		nick, user, host;
 		STRING		state[2];
+		auto		ep	  = const_cast<STRING>("");
 		char		tbuf[100] = { '\0' };
+		long long	llval	  = 0;
 		struct tm	result	  = { 0 };
+		time_t		timestamp = 0;
 
 		state[0] = state[1] = const_cast<STRING>("");
 

@@ -69,16 +69,16 @@ get_mask(const char *mask)
 static void
 feeds_written_4(PPRINTTEXT_CONTEXT ctx, char *params)
 {
-	CSTRING		 channel, mask, issuer, seconds;
-	CSTRING		 issuer_name, issuer_userhost;
-	auto		 state1	       = const_cast<STRING>("");
-	auto		 state2	       = const_cast<STRING>("");
-	char		*ep;
-	char		 buf[500]      = { '\0' };
-	char		 tbuf[100]     = { '\0' };
-	long long	 llval	       = 0;
-	struct tm	 result	       = { 0 };
-	time_t		 date_of_issue = 0;
+	CSTRING		channel, mask, issuer, seconds;
+	CSTRING		issuer_name, issuer_userhost;
+	auto		ep	      = const_cast<STRING>("");
+	auto		state1	      = const_cast<STRING>("");
+	auto		state2	      = const_cast<STRING>("");
+	char		buf[500]      = { '\0' };
+	char		tbuf[100]     = { '\0' };
+	long long	llval	      = 0;
+	struct tm	result	      = { 0 };
+	time_t		date_of_issue = 0;
 
 	/* recipient */
 	(void) strtok_r(params, "\n", &state1);
