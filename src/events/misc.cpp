@@ -43,6 +43,7 @@
 #include "../statusbar.h"
 #include "../strHand.h"
 #include "../theme.h"
+#include "../time-limits.h"
 
 #include "../commands/connect.h"
 
@@ -200,10 +201,13 @@ event_channelCreatedWhen(struct irc_message_compo *compo)
 	PRINTTEXT_CONTEXT	ctx;
 
 	try {
-		CSTRING		channel, seconds;
-		auto		state	  = const_cast<STRING>("");
-		char		tbuf[100] = { '\0' };
-		struct tm	result	  = { 0 };
+		CSTRING		 channel, seconds;
+		auto		 state		  = const_cast<STRING>("");
+		char		*ep;
+		char		 tbuf[100]	  = { '\0' };
+		long long	 llval		  = 0;
+		struct tm	 result		  = { 0 };
+		time_t		 date_of_creation = 0;
 
 		printtext_context_init(&ctx, g_active_window, TYPE_SPEC1, true);
 
@@ -223,15 +227,23 @@ event_channelCreatedWhen(struct irc_message_compo *compo)
 		if (!is_irc_channel(channel) ||
 		    strpbrk(channel + 1, g_forbidden_chan_name_chars) != nullptr)
 			throw std::runtime_error("invalid irc channel");
-		else if (!is_numeric(seconds))
-			throw std::runtime_error("expected numeric string");
 		else if ((ctx.window = window_by_label(channel)) == nullptr)
 			throw std::runtime_error("couldn't find channel window");
 		else if (ctx.window->received_chancreated)
 			return;
 
-		const auto date_of_creation =
-		    static_cast<time_t>(strtol(seconds, nullptr, 10));
+		errno = 0;
+		llval = strtoll(seconds, &ep, 10);
+
+		if (seconds[0] == '\0' || *ep != '\0')
+			throw std::runtime_error("seconds not a number");
+		else if (errno == ERANGE &&
+		    (llval == LLONG_MAX || llval == LLONG_MIN))
+			throw std::runtime_error("out of range");
+		else if (llval < g_time_min || llval > g_time_max)
+			throw std::runtime_error("out of time limits");
+		else
+			date_of_creation = static_cast<time_t>(llval);
 
 #if defined(UNIX)
 		if (localtime_r(&date_of_creation, &result) == nullptr)
