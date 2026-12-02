@@ -254,16 +254,15 @@ static void
 auto_complete_command(volatile struct readline_session_context *ctx,
     CSTRING s)
 {
-	const size_t	slen = strlen(s);
-	wint_t		wc;
-
 	while (ctx->numins != 0)
 		readline_handle_backspace(ctx);
 
 	readline_handle_key_exported(ctx, L'/');
 
-	for (size_t i = 0; i < slen; i++) {
-		if ((wc = btowc(s[i])) != WEOF)
+	for (const char *cp = s; *cp != '\0'; cp++) {
+		wint_t wc;
+
+		if ((wc = btowc(*cp)) != WEOF)
 			readline_handle_key_exported(ctx, wc);
 	}
 }
@@ -272,15 +271,16 @@ static void
 auto_complete_channel_user(volatile struct readline_session_context *ctx,
     CSTRING s)
 {
-	const size_t	slen = strlen(s);
-	wint_t		wc;
-
 	while (ctx->numins != 0)
 		readline_handle_backspace(ctx);
-	for (size_t i = 0; i < slen; i++) {
-		if ((wc = btowc(s[i])) != WEOF)
+
+	for (const char *cp = s; *cp != '\0'; cp++) {
+		wint_t wc;
+
+		if ((wc = btowc(*cp)) != WEOF)
 			readline_handle_key_exported(ctx, wc);
 	}
+
 	readline_handle_key_exported(ctx, L':');
 	readline_handle_key_exported(ctx, L' ');
 }
