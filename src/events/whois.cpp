@@ -42,6 +42,7 @@
 #include "../printtext.h"
 #include "../strHand.h"
 #include "../theme.h"
+#include "../time-limits.h"
 
 #include "whois.h"
 
@@ -49,7 +50,7 @@
 
 class time_idle {
 public:
-	time_idle(long int, long int);
+	time_idle(long long, long long);
 
 	NODISCARD long int
 	getDays(void) const
@@ -90,14 +91,20 @@ private:
 	char buf[200];
 };
 
-time_idle::time_idle(long int sec_idle, long int signon_time)
+time_idle::time_idle(long long sec_idle, long long signon_time)
     : days(0)
     , hours(0)
     , mins(0)
     , secs(0)
 {
-	const time_t	elapsed = signon_time;
 	struct tm	res	= { 0 };
+	time_t		elapsed = 0;
+
+	if (signon_time < g_time_min ||
+	    signon_time > g_time_max)
+		throw std::runtime_error("out of time limits");
+	else
+		elapsed = static_cast<time_t>(signon_time);
 
 #if defined(UNIX)
 	if (localtime_r(&elapsed, &res) == nullptr)
@@ -505,8 +512,8 @@ event_whois_idle(struct irc_message_compo *compo)
 		auto		ep1		= const_cast<STRING>("");
 		auto		ep2		= const_cast<STRING>("");
 		auto		state		= const_cast<STRING>("");
-		long int	sec_idle	= LONG_MAX;
-		long int	signon_time	= LONG_MAX;
+		long long	sec_idle	= LLONG_MAX;
+		long long	signon_time	= LLONG_MAX;
 
 		if (strFeed(compo->params, 4) != 4)
 			throw std::runtime_error("strFeed");
@@ -523,21 +530,21 @@ event_whois_idle(struct irc_message_compo *compo)
 		}
 
 		errno = 0;
-		sec_idle = strtol(sec_idle_str, &ep1, 10);
+		sec_idle = strtoll(sec_idle_str, &ep1, 10);
 
 		if (sec_idle_str[0] == '\0' || *ep1 != '\0')
 			throw std::runtime_error("sec idle: not a number");
 		else if (errno == ERANGE &&
-		    (sec_idle == LONG_MAX || sec_idle == LONG_MIN))
+		    (sec_idle == LLONG_MAX || sec_idle == LLONG_MIN))
 			throw std::runtime_error("sec idle: out of range");
 
 		errno = 0;
-		signon_time = strtol(signon_time_str, &ep2, 10);
+		signon_time = strtoll(signon_time_str, &ep2, 10);
 
 		if (signon_time_str[0] == '\0' || *ep2 != '\0')
 			throw std::runtime_error("signon time: not a number");
 		else if (errno == ERANGE &&
-		    (signon_time == LONG_MAX || signon_time == LONG_MIN))
+		    (signon_time == LLONG_MAX || signon_time == LLONG_MIN))
 			throw std::runtime_error("signon time: out of range");
 
 		time_idle ti(sec_idle, signon_time);
