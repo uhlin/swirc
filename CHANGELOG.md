@@ -2,43 +2,43 @@
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased] ##
-- Added FTPS (FTP secure) support for encrypted file transfers.
-- Added error checking for calls to `btowc()`. Multiple occurrences.
-- Added option `chg_guest_nick` (bool). Defaults to yes.
-- Added option `ftp_cipher_suite` (string).
-- Added option `ftp_secure` (bool).
-- Added option `ftp_ssl_reuse` (bool). Defaults to yes.
-- Added safe `time_t` conversions.
-- Added `strtol()` error checking. Multiple occurrences.
-- Changed the program to output its uptime right before exit.
-- Changed the program to output the ICB/IRC start and stop time.
+- **Added** FTPS (FTP secure) support for encrypted file transfers.
+- **Added** error checking for calls to `btowc()`. Multiple occurrences.
+- **Added** option `chg_guest_nick` (bool). Defaults to yes.
+- **Added** option `ftp_cipher_suite` (string).
+- **Added** option `ftp_secure` (bool).
+- **Added** option `ftp_ssl_reuse` (bool). Defaults to yes.
+- **Added** safe `time_t` conversions.
+- **Added** `strtol()` error checking. Multiple occurrences.
+- **Changed** the program to output its uptime right before exit.
+- **Changed** the program to output the ICB/IRC start and stop time.
 - Did code improvements.
-- Ensured that division and remainder ops do not result in
+- **Ensured** that division and remainder ops do not result in
   divide-by-zero errors (INT33-C).
-- Enumerated the dirs and files, starting from 0, in the output of
+- **Enumerated** the dirs and files, starting from 0, in the output of
   multiple commands, commands which are used to list contents on the
   hard disk.
-- Fixed building on OpenBSD/sparc64 vers >= 8.0. Contributed by
+- **Fixed** building on OpenBSD/sparc64 vers >= 8.0. Contributed by
   [Kurt Mosiejczuk](https://github.com/kmosiejczuk)  --  thanks!
-- Fixed hardcoded function names (in error messages).
-- Fixed hidden declarations.
-- Fixed non-portable end of file checks (FIO34-C).
-- Fixed possibly unsafe integer conversions. Multiple occurrences.
-- Improved the C++ exception handling.
+- **Fixed** hardcoded function names (in error messages).
+- **Fixed** hidden declarations.
+- **Fixed** non-portable end of file checks (FIO34-C).
+- **Fixed** possibly unsafe integer conversions. Multiple occurrences.
+- **Improved** the C++ exception handling.
 - On window activity, added a description how to change to that
   window, i.e. with /no#.
-- Reduced code duplication.
-- Replaced certain code which used array indexing with pointer ops.
-- Replaced preprocessor defines with regular variables.
-- Usage of `fopen_s()`.
-- Usage of fixed width integer types.
-- Usage of initializer lists.
-- Usage of range-based for loops.
+- **Reduced** code duplication.
+- **Replaced** certain code which used array indexing with pointer ops.
+- **Replaced** preprocessor defines with regular variables.
+- **Usage** of `fopen_s()`.
+- **Usage** of fixed width integer types.
+- **Usage** of initializer lists.
+- **Usage** of range-based for loops.
 
 ### Windows ###
-- Upgraded to [Curl](https://curl.se/) 8.23.0
-- Upgraded to [Hunspell](https://hunspell.github.io/) 1.7.6
-- Upgraded to [LibreSSL](https://www.libressl.org/) 4.4.0
+- **Upgraded** to [Curl](https://curl.se/) 8.23.0
+- **Upgraded** to [Hunspell](https://hunspell.github.io/) 1.7.6
+- **Upgraded** to [LibreSSL](https://www.libressl.org/) 4.4.0
 
 ## [3.5.9] - 2026-02-22 ##
 - **Added** command `/userhost` and event 302 (`RPL_USERHOST`).
