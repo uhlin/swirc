@@ -29,7 +29,9 @@
 
 #include "common.h"
 
+#include <cinttypes>
 #include <climits>
+#include <cstdint>
 #include <ctime>
 #include <stdexcept>
 #include <string>
@@ -52,25 +54,25 @@ class time_idle {
 public:
 	time_idle(long long, long long);
 
-	NODISCARD long int
+	NODISCARD uint32_t
 	getDays(void) const
 	{
 		return this->days;
 	}
 
-	NODISCARD long int
+	NODISCARD uint32_t
 	getHours(void) const
 	{
 		return this->hours;
 	}
 
-	NODISCARD long int
+	NODISCARD uint32_t
 	getMins(void) const
 	{
 		return this->mins;
 	}
 
-	NODISCARD long int
+	NODISCARD uint32_t
 	getSecs(void) const
 	{
 		return this->secs;
@@ -83,10 +85,10 @@ public:
 	}
 
 private:
-	long int	days;
-	long int	hours;
-	long int	mins;
-	long int	secs;
+	uint32_t	days;
+	uint32_t	hours;
+	uint32_t	mins;
+	uint32_t	secs;
 
 	char buf[200];
 };
@@ -549,10 +551,17 @@ event_whois_idle(struct irc_message_compo *compo)
 
 		time_idle ti(sec_idle, signon_time);
 
-		printtext(&ctx, "%s %ld days %ld hours %ld mins %ld secs "
-		    "%ssignon: %s%s",
+		printtext(&ctx, ("%s "
+		    "%" PRIu32 " day%s "
+		    "%" PRIu32 " hour%s "
+		    "%" PRIu32 " min%s "
+		    "%" PRIu32 " sec%s "
+		    "%ssignon: %s%s"),
 		    Theme("whois_idle"),
-		    ti.getDays(), ti.getHours(), ti.getMins(), ti.getSecs(),
+		    ti.getDays(),  (ti.getDays()  == 1 ? "" : "s"),
+		    ti.getHours(), (ti.getHours() == 1 ? "" : "s"),
+		    ti.getMins(),  (ti.getMins()  == 1 ? "" : "s"),
+		    ti.getSecs(),  (ti.getSecs()  == 1 ? "" : "s"),
 		    LEFT_BRKT, ti.getBuf(), RIGHT_BRKT);
 	} catch (const std::runtime_error &e) {
 		ctx.window	= g_status_window;
