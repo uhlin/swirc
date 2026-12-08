@@ -52,6 +52,7 @@
 
 class time_idle {
 public:
+	time_idle();
 	time_idle(long long, long long);
 
 	NODISCARD uint32_t
@@ -92,6 +93,15 @@ private:
 
 	char buf[200];
 };
+
+time_idle::time_idle()
+    : days(0)
+    , hours(0)
+    , mins(0)
+    , secs(0)
+{
+	BZERO(this->buf, sizeof(this->buf));
+}
 
 time_idle::time_idle(long long sec_idle, long long signon_time)
     : days(0)
