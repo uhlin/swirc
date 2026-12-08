@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: swirc 3.5.9\n"
 "Report-Msgid-Bugs-To: https://github.com/uhlin/swirc/issues\n"
-"POT-Creation-Date: 2026-11-07 20:41+0100\n"
+"POT-Creation-Date: 2026-12-08 19:52+0100\n"
 "PO-Revision-Date: 2026-02-21 19:12+0100\n"
 "Last-Translator: Markus Uhlin <markus@nifty-networks.net>\n"
 "Language-Team: French <traduc@traduc.org>\n"
@@ -31,39 +31,39 @@ msgstr "Non"
 msgid "Connect using password? [Y/n]: "
 msgstr "Se connecter en utilisant un mot de passe? [Y/n]: "
 
-#: ../src/commands/connect.c:219 ../src/commands/connect.c:280
-#: ../src/commands/connect.c:327 ../src/nestHome.c:202
+#: ../src/commands/connect.c:219 ../src/commands/connect.c:281
+#: ../src/commands/connect.c:329 ../src/nestHome.c:202
 msgid "input too big"
 msgstr "la saisie utilisateur est trop grande"
 
-#: ../src/commands/connect.c:248
+#: ../src/commands/connect.c:249
 #, c-format
 msgid "%s: string copy error"
 msgstr "%s: erreur de copie de string"
 
-#: ../src/commands/connect.c:264
+#: ../src/commands/connect.c:265
 msgid "Server password (will not echo): "
 msgstr "Mot de passe du serveur (ne fera pas écho): "
 
-#: ../src/commands/connect.c:317
+#: ../src/commands/connect.c:319
 #, c-format
 msgid "Your choice (0-%d): "
 msgstr "Votre choix (0-%d): "
 
-#: ../src/commands/connect.c:520
+#: ../src/commands/connect.c:523
 #, c-format
 msgid "Next reconnect attempt in %ld seconds..."
 msgstr "Prochaine tentative de reconnexion dans %ld secondes..."
 
-#: ../src/commands/connect.c:532
+#: ../src/commands/connect.c:535
 msgid "Reconnection aborted!"
 msgstr "Reconnexion annulée!"
 
-#: ../src/commands/connect.c:572
+#: ../src/commands/connect.c:575
 msgid "Cannot initiate use of the Winsock DLL"
 msgstr "Impossible de lancer l'utilisation de la DLL Winsock"
 
-#: ../src/commands/connect.c:576
+#: ../src/commands/connect.c:579
 msgid "Use of the Winsock DLL granted"
 msgstr "Utilisation de la DLL Winsock accordée"
 
@@ -401,17 +401,17 @@ msgstr "%s%s%c %s%s@%s%s n'est plus marqué comme étant absent!"
 msgid "%s%s%c %s%s@%s%s has been marked as being away (%s)"
 msgstr "%s%s%c %s%s@%s%s a été marqué comme étant absent (%s)"
 
-#: ../src/events/channel.cpp:100
+#: ../src/events/channel.cpp:101
 #, c-format
 msgid "Homepage for %s%s%s%c%s: %s"
 msgstr "Page d'accueil de %s%s%s%c%s: %s"
 
-#: ../src/events/channel.cpp:223
+#: ../src/events/channel.cpp:224
 #, c-format
 msgid "%s%s%c %s%s@%s%s has joined %s%s%c"
 msgstr "%s%s%c %s%s@%s%s a rejoint %s%s%c"
 
-#: ../src/events/channel.cpp:308
+#: ../src/events/channel.cpp:309
 #, c-format
 msgid "%s was kicked from %s%s%c by %s%s%c %s%s%s"
 msgstr "%s a été expulsé de %s%s%c par %s%s%c %s%s%s"
@@ -419,47 +419,47 @@ msgstr "%s a été expulsé de %s%s%c par %s%s%c %s%s%s"
 #.
 #. * User mode
 #.
-#: ../src/events/channel.cpp:580
+#: ../src/events/channel.cpp:581
 #, c-format
 msgid "Mode change %s%s%s for user %c%s%c"
 msgstr "Changement de mode %s%s%s pour l'utilisateur %c%s%c"
 
-#: ../src/events/channel.cpp:588
+#: ../src/events/channel.cpp:589
 #, c-format
 msgid "mode/%s%s%s%c%s %s%s%s by %s%s%c"
 msgstr "mode/%s%s%s%c%s %s%s%s par %s%s%c"
 
-#: ../src/events/channel.cpp:703
+#: ../src/events/channel.cpp:704
 #, c-format
 msgid "%s%s%c is now known as %s %s%s%c"
 msgstr "%s%s%c est maintenant connu sous le nom de %s %s%s%c"
 
-#: ../src/events/channel.cpp:785
+#: ../src/events/channel.cpp:786
 #, c-format
 msgid "%s%s%c %s%s@%s%s has left %s%s%c %s%s%s"
 msgstr "%s%s%c %s%s@%s%s a quitté %s%s%c %s%s%s"
 
-#: ../src/events/channel.cpp:918
+#: ../src/events/channel.cpp:919
 #, c-format
 msgid "%s%s%c %s%s@%s%s has quit %s%s%s"
 msgstr "%s%s%c %s%s@%s%s est parti %s%s%s"
 
-#: ../src/events/channel.cpp:1013
+#: ../src/events/channel.cpp:1014
 #, c-format
 msgid "Topic for %s%s%s%c%s: %s"
 msgstr "Sujet pour %s%s%s%c%s: %s"
 
-#: ../src/events/channel.cpp:1073
+#: ../src/events/channel.cpp:1074
 #, c-format
 msgid "%c%s%c changed the topic of %c%s%c to: %s"
 msgstr "%c%s%c a changé le sujet de %c%s%c en: %s"
 
-#: ../src/events/channel.cpp:1151
+#: ../src/events/channel.cpp:1163
 #, c-format
 msgid "Topic set by %c%s%c %s%s@%s%s %s%s%s"
 msgstr "Le sujet a été défini par %c%s%c %s%s@%s%s %s%s%s"
 
-#: ../src/events/channel.cpp:1157
+#: ../src/events/channel.cpp:1169
 #, c-format
 msgid "Topic set by %c%s%c %s%s%s"
 msgstr "Le sujet a été défini par %c%s%c %s%s%s"
@@ -487,40 +487,40 @@ msgstr "%c%s%c %s%s@%s%s vous invite à %c%s%c"
 msgid "%c%s%c %s%s@%s%s invites %c%s%c to %c%s%c"
 msgstr "%c%s%c %s%s@%s%s invite %c%s%c à %c%s%c"
 
-#: ../src/events/misc.cpp:247
+#: ../src/events/misc.cpp:259
 #, c-format
 msgid "Channel %s%s%s%c%s created %s"
 msgstr "La chaîne %s%s%s%c%s a été créée le %s"
 
-#: ../src/events/misc.cpp:304
+#: ../src/events/misc.cpp:316
 #, c-format
 msgid "mode/%s%s%s%c%s %s%s%s"
 msgstr "mode/%s%s%s%c%s %s%s%s"
 
-#: ../src/events/misc.cpp:356
+#: ../src/events/misc.cpp:368
 #, c-format
 msgid "Channel forwarding from %c%s%c to %c%s%c"
 msgstr "Transfert de canal de %c%s%c vers %c%s%c"
 
-#: ../src/events/misc.cpp:433
+#: ../src/events/misc.cpp:445
 #, c-format
 msgid "Nickname %c%s%c is already in use"
 msgstr "Le surnom %c%s%c est déjà utilisé"
 
-#: ../src/events/misc.cpp:441
+#: ../src/events/misc.cpp:453
 msgid "Alternative nickname already tested. Disconnecting..."
 msgstr "Surnom alternatif déjà testé. Déconnexion..."
 
-#: ../src/events/misc.cpp:446
+#: ../src/events/misc.cpp:458
 #, c-format
 msgid "Attempting to use alt_nick (%s) instead..."
 msgstr "Tentative d'utilisation de alt_nick (%s) à la place..."
 
-#: ../src/events/misc.cpp:454
+#: ../src/events/misc.cpp:466
 msgid "Disconnecting..."
 msgstr "Déconnexion..."
 
-#: ../src/events/misc.cpp:530
+#: ../src/events/misc.cpp:542
 msgid "You're now an IRC operator!"
 msgstr "Vous êtes maintenant un opérateur IRC!"
 
@@ -1623,44 +1623,44 @@ msgstr ""
 msgid "%s: fatal: string was truncated"
 msgstr ""
 
-#: ../src/io-loop.c:603
+#: ../src/io-loop.c:604
 #, c-format
 msgid "    Swirc %s by %s"
 msgstr "    Swirc %s par %s"
 
-#: ../src/io-loop.c:604
+#: ../src/io-loop.c:605
 #, c-format
 msgid "    Compiled on %s%s %s%s"
 msgstr "    Compilé %s%s %s%s"
 
-#: ../src/io-loop.c:610
+#: ../src/io-loop.c:611
 #, c-format
 msgid "Current language %s%s%s"
 msgstr "Langue actuelle %s%s%s"
 
-#: ../src/io-loop.c:613
+#: ../src/io-loop.c:614
 #, c-format
 msgid "Program settings are stored in %s%s%s"
 msgstr "Les réglages du programme sont stockés dans %s%s%s"
 
-#: ../src/io-loop.c:615
+#: ../src/io-loop.c:616
 #, c-format
 msgid "%c%hd%c color pairs have been initialized"
 msgstr "%c%hd%c paires de couleurs ont été initialisées"
 
-#: ../src/io-loop.c:617
+#: ../src/io-loop.c:618
 msgid "Type /help for a list of commands; or /help <command>"
 msgstr "Tapez /help pour une liste de commandes; ou /help <commande>"
 
-#: ../src/io-loop.c:619
+#: ../src/io-loop.c:620
 msgid "for help of a specific command"
 msgstr "pour l'aide d'une commande spécifique"
 
-#: ../src/io-loop.c:620
+#: ../src/io-loop.c:621
 msgid "Type F1 for keys"
 msgstr "Tapez F1 pour les touches du clavier"
 
-#: ../src/io-loop.c:622
+#: ../src/io-loop.c:623
 #, c-format
 msgid "Error log size %s%.1f KB%s"
 msgstr "Taille du journal des erreurs %s%.1f KB%s"
@@ -1690,12 +1690,12 @@ msgstr ""
 msgid "Erroneous event: %s"
 msgstr ""
 
-#: ../src/log.c:251
+#: ../src/log.c:253
 #, c-format
 msgid "Logging for window (refnum: %d) now off"
 msgstr "Journalisation pour la fenêtre (refnum: %d) désormais désactivée"
 
-#: ../src/log.c:255
+#: ../src/log.c:257
 #, c-format
 msgid "Logging for window (refnum: %d) now on"
 msgstr "Journalisation pour la fenêtre (refnum: %d) désormais activée"
@@ -1808,34 +1808,34 @@ msgstr "    -x <config>          Fichier de configuration\n"
 msgid "Unhandled exception!"
 msgstr ""
 
-#: ../src/main.cpp:328
+#: ../src/main.cpp:329
 #, c-format
 msgid "Usage: %s [OPTION] ...\n"
 msgstr "Usage: %s [OPTION] ...\n"
 
-#: ../src/main.cpp:421
+#: ../src/main.cpp:422
 msgid "forbidden channel name characters"
 msgstr ""
 
-#: ../src/main.cpp:578
+#: ../src/main.cpp:579
 #, c-format
 msgid "%s: -%c: unrecognized option"
 msgstr ""
 
-#: ../src/main.cpp:583
+#: ../src/main.cpp:584
 #, c-format
 msgid "%s: -%c: option argument missing"
 msgstr ""
 
-#: ../src/main.cpp:797
+#: ../src/main.cpp:798
 msgid "fatal: failed to initialize signal handling"
 msgstr ""
 
-#: ../src/main.cpp:819
+#: ../src/main.cpp:820
 msgid "fatal: running the program with root privileges is forbidden"
 msgstr ""
 
-#: ../src/main.cpp:840
+#: ../src/main.cpp:841
 msgid "Initialization of the Curses library not possible"
 msgstr ""
 
@@ -1865,47 +1865,47 @@ msgstr ""
 msgid "Password: "
 msgstr ""
 
-#: ../src/nestHome.c:216
+#: ../src/nestHome.c:217
 msgid "Decryption failed"
 msgstr ""
 
-#: ../src/nestHome.c:219
+#: ../src/nestHome.c:220
 msgid "Wrong password"
 msgstr ""
 
-#: ../src/nestHome.c:230
+#: ../src/nestHome.c:231
 msgid "The password seems reasonable"
 msgstr ""
 
-#: ../src/nestHome.c:242
+#: ../src/nestHome.c:243
 msgid "Press <RETURN>"
 msgstr ""
 
-#: ../src/nestHome.c:267 ../src/nestHome.c:278 ../src/nestHome.c:337
+#: ../src/nestHome.c:268 ../src/nestHome.c:279 ../src/nestHome.c:338
 #, c-format
 msgid "%s exists  --  but isn't a regular file."
 msgstr ""
 
-#: ../src/nestHome.c:270 ../src/nestHome.c:345
+#: ../src/nestHome.c:271 ../src/nestHome.c:346
 #, c-format
 msgid "%s no such file or directory. Exiting..."
 msgstr ""
 
-#: ../src/nestHome.c:301
+#: ../src/nestHome.c:302
 msgid "Warning!"
 msgstr ""
 
-#: ../src/nestHome.c:302
+#: ../src/nestHome.c:303
 msgid ""
 "A decrypted SASL password was found in the read configuration file  --  "
 "cannot continue!"
 msgstr ""
 
-#: ../src/nestHome.c:333
+#: ../src/nestHome.c:334
 msgid "The item 'theme' in the user configuration file holds no data. Error."
 msgstr ""
 
-#: ../src/nestHome.c:358
+#: ../src/nestHome.c:359
 msgid "Can't resolve the home path!"
 msgstr ""
 
@@ -1930,11 +1930,11 @@ msgstr "Obtenir une liste d'adresses IP, c'est fait"
 msgid "Connecting to %s (%s)"
 msgstr "Connexion à %s (%s)"
 
-#: ../src/network.cpp:1053
+#: ../src/network.cpp:1057
 msgid "Connection to IRC server lost"
 msgstr "La connexion au serveur IRC a été perdue"
 
-#: ../src/network.cpp:1055
+#: ../src/network.cpp:1059
 msgid "Disconnected"
 msgstr "Déconnecté"
 

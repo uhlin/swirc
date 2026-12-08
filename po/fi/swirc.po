@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: swirc 3.5.9\n"
 "Report-Msgid-Bugs-To: https://github.com/uhlin/swirc/issues\n"
-"POT-Creation-Date: 2026-11-07 20:41+0100\n"
+"POT-Creation-Date: 2026-12-08 19:52+0100\n"
 "PO-Revision-Date: 2026-02-21 19:10+0100\n"
 "Last-Translator: Markus Uhlin <markus@nifty-networks.net>\n"
 "Language-Team: Finnish <translation-team-fi@lists.sourceforge.net>\n"
@@ -31,39 +31,39 @@ msgstr "Ei"
 msgid "Connect using password? [Y/n]: "
 msgstr "Yhdistä salasanalla? [Y/n]: "
 
-#: ../src/commands/connect.c:219 ../src/commands/connect.c:280
-#: ../src/commands/connect.c:327 ../src/nestHome.c:202
+#: ../src/commands/connect.c:219 ../src/commands/connect.c:281
+#: ../src/commands/connect.c:329 ../src/nestHome.c:202
 msgid "input too big"
 msgstr "käyttäjän syöte liian suuri"
 
-#: ../src/commands/connect.c:248
+#: ../src/commands/connect.c:249
 #, c-format
 msgid "%s: string copy error"
 msgstr "%s: merkkijonon kopiointivirhe"
 
-#: ../src/commands/connect.c:264
+#: ../src/commands/connect.c:265
 msgid "Server password (will not echo): "
 msgstr "Palvelimen salasana (ei kaiku): "
 
-#: ../src/commands/connect.c:317
+#: ../src/commands/connect.c:319
 #, c-format
 msgid "Your choice (0-%d): "
 msgstr "Valintasi (0-%d): "
 
-#: ../src/commands/connect.c:520
+#: ../src/commands/connect.c:523
 #, c-format
 msgid "Next reconnect attempt in %ld seconds..."
 msgstr "Seuraava uudelleenyhteysyritys %ld sekunnin kuluttua..."
 
-#: ../src/commands/connect.c:532
+#: ../src/commands/connect.c:535
 msgid "Reconnection aborted!"
 msgstr "Uudelleenkytkentä keskeytetty!"
 
-#: ../src/commands/connect.c:572
+#: ../src/commands/connect.c:575
 msgid "Cannot initiate use of the Winsock DLL"
 msgstr "Winsock DLL:n käyttöä ei voi aloittaa"
 
-#: ../src/commands/connect.c:576
+#: ../src/commands/connect.c:579
 msgid "Use of the Winsock DLL granted"
 msgstr "Winsock DLL:n käyttö myönnetty"
 
@@ -402,17 +402,17 @@ msgstr "%s%s%c %s%s@%s%s ei ole enää merkitty poissa olevaksi!"
 msgid "%s%s%c %s%s@%s%s has been marked as being away (%s)"
 msgstr "%s%s%c %s%s@%s%s on merkitty poissa olevaksi (%s)"
 
-#: ../src/events/channel.cpp:100
+#: ../src/events/channel.cpp:101
 #, c-format
 msgid "Homepage for %s%s%s%c%s: %s"
 msgstr "Kotisivu %s%s%s%c%s: %s"
 
-#: ../src/events/channel.cpp:223
+#: ../src/events/channel.cpp:224
 #, c-format
 msgid "%s%s%c %s%s@%s%s has joined %s%s%c"
 msgstr "%s%s%c %s%s@%s%s on liittynyt %s%s%c"
 
-#: ../src/events/channel.cpp:308
+#: ../src/events/channel.cpp:309
 #, c-format
 msgid "%s was kicked from %s%s%c by %s%s%c %s%s%s"
 msgstr "%s potkaistiin kohteesta %s%s%c / %s%s%c %s%s%s"
@@ -420,47 +420,47 @@ msgstr "%s potkaistiin kohteesta %s%s%c / %s%s%c %s%s%s"
 #.
 #. * User mode
 #.
-#: ../src/events/channel.cpp:580
+#: ../src/events/channel.cpp:581
 #, c-format
 msgid "Mode change %s%s%s for user %c%s%c"
 msgstr "Tilamuutos %s%s%s käyttäjälle %c%s%c"
 
-#: ../src/events/channel.cpp:588
+#: ../src/events/channel.cpp:589
 #, c-format
 msgid "mode/%s%s%s%c%s %s%s%s by %s%s%c"
 msgstr "tila/%s%s%s%c%s %s%s%s / %s%s%c"
 
-#: ../src/events/channel.cpp:703
+#: ../src/events/channel.cpp:704
 #, c-format
 msgid "%s%s%c is now known as %s %s%s%c"
 msgstr "%s%s%c tunnetaan nykyään nimellä %s %s%s%c"
 
-#: ../src/events/channel.cpp:785
+#: ../src/events/channel.cpp:786
 #, c-format
 msgid "%s%s%c %s%s@%s%s has left %s%s%c %s%s%s"
 msgstr "%s%s%c %s%s@%s%s on lähtenyt %s%s%c %s%s%s"
 
-#: ../src/events/channel.cpp:918
+#: ../src/events/channel.cpp:919
 #, c-format
 msgid "%s%s%c %s%s@%s%s has quit %s%s%s"
 msgstr "%s%s%c %s%s@%s%s on lopettanut %s%s%s"
 
-#: ../src/events/channel.cpp:1013
+#: ../src/events/channel.cpp:1014
 #, c-format
 msgid "Topic for %s%s%s%c%s: %s"
 msgstr "Aihe: %s%s%s%c%s: %s"
 
-#: ../src/events/channel.cpp:1073
+#: ../src/events/channel.cpp:1074
 #, c-format
 msgid "%c%s%c changed the topic of %c%s%c to: %s"
 msgstr "%c%s%c muutti kohteen %c%s%c aiheen: %s"
 
-#: ../src/events/channel.cpp:1151
+#: ../src/events/channel.cpp:1163
 #, c-format
 msgid "Topic set by %c%s%c %s%s@%s%s %s%s%s"
 msgstr "Aiheen on asettanut %c%s%c %s%s@%s%s %s%s%s"
 
-#: ../src/events/channel.cpp:1157
+#: ../src/events/channel.cpp:1169
 #, c-format
 msgid "Topic set by %c%s%c %s%s%s"
 msgstr "Aiheen on asettanut %c%s%c %s%s%s"
@@ -488,40 +488,40 @@ msgstr "%c%s%c %s%s@%s%s kutsuu sinut paikkaan %c%s%c"
 msgid "%c%s%c %s%s@%s%s invites %c%s%c to %c%s%c"
 msgstr "%c%s%c %s%s@%s%s kutsuu %c%s%c osoitteeseen %c%s%c"
 
-#: ../src/events/misc.cpp:247
+#: ../src/events/misc.cpp:259
 #, c-format
 msgid "Channel %s%s%s%c%s created %s"
 msgstr "Kanava %s%s%s%c%s luotiin %s"
 
-#: ../src/events/misc.cpp:304
+#: ../src/events/misc.cpp:316
 #, c-format
 msgid "mode/%s%s%s%c%s %s%s%s"
 msgstr "tila/%s%s%s%c%s %s%s%s"
 
-#: ../src/events/misc.cpp:356
+#: ../src/events/misc.cpp:368
 #, c-format
 msgid "Channel forwarding from %c%s%c to %c%s%c"
 msgstr "Kanavan edelleenlähetys paikasta %c%s%c paikkaan %c%s%c"
 
-#: ../src/events/misc.cpp:433
+#: ../src/events/misc.cpp:445
 #, c-format
 msgid "Nickname %c%s%c is already in use"
 msgstr "Lempinimi %c%s%c on jo käytössä"
 
-#: ../src/events/misc.cpp:441
+#: ../src/events/misc.cpp:453
 msgid "Alternative nickname already tested. Disconnecting..."
 msgstr "Vaihtoehtoinen lempinimi on jo testattu. Yhteyttä katkaistaan..."
 
-#: ../src/events/misc.cpp:446
+#: ../src/events/misc.cpp:458
 #, c-format
 msgid "Attempting to use alt_nick (%s) instead..."
 msgstr "Yritetään käyttää alt_nick (%s) sen sijaan..."
 
-#: ../src/events/misc.cpp:454
+#: ../src/events/misc.cpp:466
 msgid "Disconnecting..."
 msgstr "Yhteyttä katkaistaan..."
 
-#: ../src/events/misc.cpp:530
+#: ../src/events/misc.cpp:542
 msgid "You're now an IRC operator!"
 msgstr "Olet nyt IRC operaattori!"
 
@@ -1666,44 +1666,44 @@ msgstr ""
 msgid "%s: fatal: string was truncated"
 msgstr "%s: kohtalokas: merkkijono katkaistiin"
 
-#: ../src/io-loop.c:603
+#: ../src/io-loop.c:604
 #, c-format
 msgid "    Swirc %s by %s"
 msgstr "    Swirc %s, kirjoittanut %s"
 
-#: ../src/io-loop.c:604
+#: ../src/io-loop.c:605
 #, c-format
 msgid "    Compiled on %s%s %s%s"
 msgstr "    Kokoonpantu %s%s %s%s"
 
-#: ../src/io-loop.c:610
+#: ../src/io-loop.c:611
 #, c-format
 msgid "Current language %s%s%s"
 msgstr "Nykyinen kieli %s%s%s"
 
-#: ../src/io-loop.c:613
+#: ../src/io-loop.c:614
 #, c-format
 msgid "Program settings are stored in %s%s%s"
 msgstr "Ohjelman asetukset tallennetaan kansioon %s%s%s"
 
-#: ../src/io-loop.c:615
+#: ../src/io-loop.c:616
 #, c-format
 msgid "%c%hd%c color pairs have been initialized"
 msgstr "%c%hd%c väriparia on alustettu"
 
-#: ../src/io-loop.c:617
+#: ../src/io-loop.c:618
 msgid "Type /help for a list of commands; or /help <command>"
 msgstr "Kirjoita /help nähdäksesi komentoluettelon; tai /help <komento>"
 
-#: ../src/io-loop.c:619
+#: ../src/io-loop.c:620
 msgid "for help of a specific command"
 msgstr "saadaksesi apua tietyn komennon suorittamiseen"
 
-#: ../src/io-loop.c:620
+#: ../src/io-loop.c:621
 msgid "Type F1 for keys"
 msgstr "Kirjoita F1 näppäimistön näppäimiä varten"
 
-#: ../src/io-loop.c:622
+#: ../src/io-loop.c:623
 #, c-format
 msgid "Error log size %s%.1f KB%s"
 msgstr "Virhelokin koko %s%.1f KB%s"
@@ -1733,12 +1733,12 @@ msgstr "Tuntematon numeerinen tapahtuma: %s"
 msgid "Erroneous event: %s"
 msgstr ""
 
-#: ../src/log.c:251
+#: ../src/log.c:253
 #, c-format
 msgid "Logging for window (refnum: %d) now off"
 msgstr "Ikkunan kirjaaminen (refnum: %d) on nyt pois päältä"
 
-#: ../src/log.c:255
+#: ../src/log.c:257
 #, c-format
 msgid "Logging for window (refnum: %d) now on"
 msgstr "Ikkunan kirjaaminen (refnum: %d) on nyt päällä"
@@ -1847,34 +1847,34 @@ msgstr "    -x <config>          Config tiedosto\n"
 msgid "Unhandled exception!"
 msgstr "Käsittelemätön poikkeus!"
 
-#: ../src/main.cpp:328
+#: ../src/main.cpp:329
 #, c-format
 msgid "Usage: %s [OPTION] ...\n"
 msgstr "Käyttö: %s [VAIHTOEHTO] ...\n"
 
-#: ../src/main.cpp:421
+#: ../src/main.cpp:422
 msgid "forbidden channel name characters"
 msgstr ""
 
-#: ../src/main.cpp:578
+#: ../src/main.cpp:579
 #, c-format
 msgid "%s: -%c: unrecognized option"
 msgstr "%s: -%c: tunnistamaton vaihtoehto"
 
-#: ../src/main.cpp:583
+#: ../src/main.cpp:584
 #, c-format
 msgid "%s: -%c: option argument missing"
 msgstr "%s: -%c: vaihtoehdon argumentti puuttuu"
 
-#: ../src/main.cpp:797
+#: ../src/main.cpp:798
 msgid "fatal: failed to initialize signal handling"
 msgstr ""
 
-#: ../src/main.cpp:819
+#: ../src/main.cpp:820
 msgid "fatal: running the program with root privileges is forbidden"
 msgstr "fataali: ohjelman suorittaminen pääkäyttäjän oikeuksilla on kielletty"
 
-#: ../src/main.cpp:840
+#: ../src/main.cpp:841
 msgid "Initialization of the Curses library not possible"
 msgstr ""
 
@@ -1904,37 +1904,37 @@ msgstr "(Yksi yritys)"
 msgid "Password: "
 msgstr "Salasana: "
 
-#: ../src/nestHome.c:216
+#: ../src/nestHome.c:217
 msgid "Decryption failed"
 msgstr "Salauksen purku epäonnistui"
 
-#: ../src/nestHome.c:219
+#: ../src/nestHome.c:220
 msgid "Wrong password"
 msgstr "Väärä salasana"
 
-#: ../src/nestHome.c:230
+#: ../src/nestHome.c:231
 msgid "The password seems reasonable"
 msgstr "Salasana vaikuttaa järkevältä"
 
-#: ../src/nestHome.c:242
+#: ../src/nestHome.c:243
 msgid "Press <RETURN>"
 msgstr "Paina <RETURN>"
 
-#: ../src/nestHome.c:267 ../src/nestHome.c:278 ../src/nestHome.c:337
+#: ../src/nestHome.c:268 ../src/nestHome.c:279 ../src/nestHome.c:338
 #, c-format
 msgid "%s exists  --  but isn't a regular file."
 msgstr "%s on olemassa  --  mutta se ei ole tavallinen tiedosto."
 
-#: ../src/nestHome.c:270 ../src/nestHome.c:345
+#: ../src/nestHome.c:271 ../src/nestHome.c:346
 #, c-format
 msgid "%s no such file or directory. Exiting..."
 msgstr "%s ei tällaista tiedostoa tai hakemistoa. Poistuu..."
 
-#: ../src/nestHome.c:301
+#: ../src/nestHome.c:302
 msgid "Warning!"
 msgstr "Varoitus!"
 
-#: ../src/nestHome.c:302
+#: ../src/nestHome.c:303
 msgid ""
 "A decrypted SASL password was found in the read configuration file  --  "
 "cannot continue!"
@@ -1942,11 +1942,11 @@ msgstr ""
 "Luetusta määritystiedostosta löytyi salauksesta purettu SASL salasana  --  "
 "ei voi jatkaa!"
 
-#: ../src/nestHome.c:333
+#: ../src/nestHome.c:334
 msgid "The item 'theme' in the user configuration file holds no data. Error."
 msgstr ""
 
-#: ../src/nestHome.c:358
+#: ../src/nestHome.c:359
 msgid "Can't resolve the home path!"
 msgstr ""
 
@@ -1971,11 +1971,11 @@ msgstr "Hanki luettelo IP osoitteista, valmis"
 msgid "Connecting to %s (%s)"
 msgstr "Yhdistetään kohteeseen %s (%s)"
 
-#: ../src/network.cpp:1053
+#: ../src/network.cpp:1057
 msgid "Connection to IRC server lost"
 msgstr "Yhteys IRC palvelimeen katkesi"
 
-#: ../src/network.cpp:1055
+#: ../src/network.cpp:1059
 msgid "Disconnected"
 msgstr "Yhteys katkaistu"
 
