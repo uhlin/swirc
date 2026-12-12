@@ -289,9 +289,14 @@ output_statistics(PRINTTEXT_CONTEXT ctx, CSTRING channel,
 	num_normal	= get_bold_int(window->num_normal);
 
 	ctx.spec_type = TYPE_SPEC1;
-	printtext(&ctx, "%s: Total of %s nicks "
-	    "%s%s ops, %s halfops, %s voices, %s normal%s", str, num_total,
-	    LEFT_BRKT, num_ops, num_halfops, num_voices, num_normal,
+	printtext(&ctx, "%s: Total of %s nick%s "
+	    "%s%s op%s, %s halfop%s, %s voice%s, %s normal%s", str,
+	    num_total,   (window->num_total   == 1 ? "" : "s"),
+	    LEFT_BRKT,
+	    num_ops,     (window->num_ops     == 1 ? "" : "s"),
+	    num_halfops, (window->num_halfops == 1 ? "" : "s"),
+	    num_voices,  (window->num_voices  == 1 ? "" : "s"),
+	    num_normal,
 	    RIGHT_BRKT);
 	free(str);
 	free(num_total);
