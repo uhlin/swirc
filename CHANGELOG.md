@@ -30,6 +30,9 @@ All notable changes to this project will be documented in this file.
 - **Reduced** code duplication.
 - **Replaced** certain code which used array indexing with pointer ops.
 - **Replaced** preprocessor defines with regular variables.
+- **Updated** the preprogrammed IRC servers.
+  - **Added** the [WonderNet](https://www.wondernet.nu/) network.
+  - **Deleted** invalid servers.
 - **Usage** of `fopen_s()`.
 - **Usage** of fixed width integer types.
 - **Usage** of initializer lists.
