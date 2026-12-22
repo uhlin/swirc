@@ -185,6 +185,7 @@ static usage_t connect_usage = {
   "    - oftc",
   "    - quakenet",
   "    - undernet",
+  "    - wondernet",
   "",
 };
 
