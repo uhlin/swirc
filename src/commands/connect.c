@@ -660,7 +660,7 @@ choose_server(const char *server, const char *port)
 		    ARRAY_SIZE(undernet_servers),
 		    "Undernet IRC Network");
 		IRC_CONNECT(srvptr->host, srvptr->port);
-		} else if (strings_match_ignore_case(server, "wondernet")) {
+	} else if (strings_match_ignore_case(server, "wondernet")) {
 		srvptr = get_server_v2(&wondernet_servers[0],
 		    ARRAY_SIZE(wondernet_servers),
 		    "WonderNet IRC Network");
