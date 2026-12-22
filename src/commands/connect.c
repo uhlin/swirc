@@ -196,6 +196,7 @@ static stringarray_t connect_cmds = {
 	"oftc",
 	"quakenet",
 	"undernet",
+	"wondernet",
 	"-tls ",
 	"-tls afternet",
 	"-tls alphachat",
@@ -208,6 +209,7 @@ static stringarray_t connect_cmds = {
 	"-tls oftc",
 	"-tls quakenet",
 	"-tls undernet",
+	"-tls wondernet",
 };
 
 static bool
