@@ -164,7 +164,13 @@ static IRC_SERVER undernet_servers[] = {
 	{ "irc6.undernet.org", "6667", "IPv6 WorldWide" },
 	{ NULL,                NULL,   NULL },
 };
-
+static IRC_SERVER wondernet_servers[] = {
+	{ "irc.wondernet.nu",    "7000", "Global Round-Robin TLS" },
+	{ "irc.eu.wondernet.nu", "7000", "EU Round-Robin TLS" },
+	{ "irc.us.wondernet.nu", "7000", "US Round-Robin TLS" },
+	{ "irc.as.wondernet.nu", "7000", "AS Round-Robin TLS" },
+	{ NULL,                  NULL,   NULL },
+};
 static IRC_SERVER test_servers[] = {
 	{ "default.icb.net",       "7326", "Chime ICB server" },
 	{ "internetcitizens.band", "7326", "Fuchsschwanz ICB server PLAIN" },
@@ -651,6 +657,11 @@ choose_server(const char *server, const char *port)
 		srvptr = get_server_v2(&undernet_servers[0],
 		    ARRAY_SIZE(undernet_servers),
 		    "Undernet IRC Network");
+		IRC_CONNECT(srvptr->host, srvptr->port);
+		} else if (strings_match_ignore_case(server, "wondernet")) {
+		srvptr = get_server_v2(&wondernet_servers[0],
+		    ARRAY_SIZE(wondernet_servers),
+		    "WonderNet IRC Network");
 		IRC_CONNECT(srvptr->host, srvptr->port);
 	} else if (strings_match_ignore_case(server, "test")) {
 		srvptr = get_server_v2(&test_servers[0],
