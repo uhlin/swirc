@@ -41,11 +41,6 @@
 
 #include "assertAPI.h"
 #include "atomicops.h"
-#ifdef UNIT_TESTING
-#undef UNIT_TESTING
-#include "cmocka-c++.h"
-#define UNIT_TESTING 1
-#endif
 #include "config.h"
 #if defined(WIN32) && defined(PDC_EXP_EXTRAS)
 #include "curses-funcs.h" /* is_scrollok() */
@@ -63,6 +58,13 @@
 #include "strdup_printf.h"
 #include "terminal.h"
 #include "theme.h"
+
+#ifdef UNIT_TESTING
+#undef UNIT_TESTING
+#undef fail
+#include "cmocka-c++.h"
+#define UNIT_TESTING 1
+#endif
 
 #define WADDCH(win, c)        ((void) waddch(win, c))
 #define WATTR_OFF(win, attrs) ((void) wattr_off(win, attrs, nullptr))
