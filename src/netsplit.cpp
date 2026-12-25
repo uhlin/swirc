@@ -82,9 +82,8 @@ netsplit::announce_netjoin(void) const
 
 	if ((ctx.window = window_by_label(chan)) == nullptr)
 		ctx.window = g_status_window;
-	printtext(&ctx, "%sNetJoin%s %s%s%s %s %s %s %s%ju users returned "
-	    "out of %ju%s",
-	    COLOR3, TXT_NORMAL,
+	printtext(&ctx, "%s%s%s %s%s%s %s %s %s %s%ju(%ju)%s",
+	    COLOR3, "NetJoin", TXT_NORMAL,
 	    LEFT_BRKT, chan, RIGHT_BRKT,
 	    host[0], THE_SPEC2, host[1],
 	    LEFT_BRKT, array[1], array[2], RIGHT_BRKT);
@@ -107,8 +106,8 @@ netsplit::announce_split(void)
 
 	if ((ctx.window = window_by_label(chan)) == nullptr)
 		ctx.window = g_status_window;
-	printtext(&ctx, "%sNetSplit%s %s%s%s %s %s %s %s%ju nicks%s",
-	    COLOR3, TXT_NORMAL,
+	printtext(&ctx, "%s%s%s %s%s%s %s %s %s %s%ju nicks%s",
+	    COLOR3, "NetSplit", TXT_NORMAL,
 	    LEFT_BRKT, chan, RIGHT_BRKT,
 	    host[0], THE_SPEC2, host[1],
 	    LEFT_BRKT, no_nicks, RIGHT_BRKT);
