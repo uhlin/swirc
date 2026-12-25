@@ -33,6 +33,7 @@ All notable changes to this project will be documented in this file.
 - **Updated** the preprogrammed IRC servers.
   - **Added** the [WonderNet](https://www.wondernet.nu/) network.
   - **Deleted** invalid servers.
+- **Updated** the `/znc` auto-complete commands.
 - **Usage** of `fopen_s()`.
 - **Usage** of fixed width integer types.
 - **Usage** of initializer lists.
