@@ -227,7 +227,7 @@ get_list_of_matching_znc_commands(CSTRING search_var)
 	PTEXTBUF	matches = textbuf_new();
 	const size_t	varlen = strlen(search_var);
 
-	for (auto cmd : znc_commands) {
+	for (const auto cmd : znc_commands) {
 		if (!strncmp(search_var, cmd, varlen))
 			textbuf_emplace_back(__func__, matches, cmd, 0);
 	}
