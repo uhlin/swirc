@@ -49,6 +49,7 @@ struct cmdline_opt_values {
 	STRING	rl_name;
 	STRING	hostname;
 	STRING	config_file;
+	STRING	bb_id_pass;
 
 #ifdef __cplusplus
 	cmdline_opt_values() : server(nullptr)
@@ -59,6 +60,7 @@ struct cmdline_opt_values {
 	    , rl_name(nullptr)
 	    , hostname(nullptr)
 	    , config_file(nullptr)
+	    , bb_id_pass(nullptr)
 	{
 		/* empty */;
 	}

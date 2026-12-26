@@ -167,6 +167,7 @@ static stringarray_t OptionDesc = {
   N_("    -4                   Use IPv4 addresses only\n"),
   N_("    -6                   Use IPv6 addresses only\n"),
   N_("    -?, --help           Output help\n"),
+  N_("    -B <password>        BitlBee identification password\n"),
   N_("    -C                   Do not change color definitions\n"),
   N_("    -P                   Permanently disable SASL authentication\n"),
   N_("    -R                   Disable TLS/SSL peer verification\n"),
@@ -334,6 +335,20 @@ print_help(CSTRING exe)
 	    ppcc < &OptionDesc[ARRAY_SIZE(OptionDesc)];
 	    ppcc++)
 		PUTS(_(*ppcc));
+}
+
+/**
+ * Option 'B' (BitlBee identification password)
+ */
+static void
+case_bb_id_pass()
+{
+	static bool been_case = false;
+
+	if (been_case)
+		DUP_OPTION_ERR('B');
+	g_cmdline_opts->bb_id_pass = sw_strdup(g_option_arg);
+	been_case = true;
 }
 
 /**
@@ -523,6 +538,9 @@ process_options(int argc, char *argv[], const char *optstring)
 			break;
 		case '6':
 			net_set_sock_addr_family_ipv6();
+			break;
+		case 'B':
+			case_bb_id_pass();
 			break;
 		case 'C':
 			g_change_color_defs = false;
@@ -823,7 +841,7 @@ main(int argc, char *argv[])
 	}
 #endif
 
-	process_options(argc, argv, "46CPRSTW:Xc:dh:ij:n:pr:u:x:");
+	process_options(argc, argv, "46B:CPRSTW:Xc:dh:ij:n:pr:u:x:");
 
 	set_prog_start_time();
 	srand(get_seed());
@@ -1011,6 +1029,7 @@ cmdline_opt_values::~cmdline_opt_values()
 	free(this->rl_name);
 	free(this->hostname);
 	free(this->config_file);
+	free(this->bb_id_pass);
 }
 
 /*
@@ -1037,6 +1056,8 @@ cmdline_opt_values &cmdline_opt_values::operator=(const cmdline_opt_values &obj)
 		this->hostname = sw_strdup(obj.hostname);
 	if (obj.config_file)
 		this->config_file = sw_strdup(obj.config_file);
+	if (obj.bb_id_pass)
+		this->bb_id_pass = sw_strdup(obj.bb_id_pass);
 
 	return *this;
 }
@@ -1053,6 +1074,7 @@ cmdline_opt_values::cmdline_opt_values(const cmdline_opt_values &obj)
     , rl_name(nullptr)
     , hostname(nullptr)
     , config_file(nullptr)
+    , bb_id_pass(nullptr)
 {
 	if (obj.server)
 		this->server = sw_strdup(obj.server);
@@ -1070,6 +1092,8 @@ cmdline_opt_values::cmdline_opt_values(const cmdline_opt_values &obj)
 		this->hostname = sw_strdup(obj.hostname);
 	if (obj.config_file)
 		this->config_file = sw_strdup(obj.config_file);
+	if (obj.bb_id_pass)
+		this->bb_id_pass = sw_strdup(obj.bb_id_pass);
 }
 
 /*
@@ -1089,6 +1113,7 @@ cmdline_opt_values::operator=(cmdline_opt_values &&obj) noexcept
 	free(this->rl_name);
 	free(this->hostname);
 	free(this->config_file);
+	free(this->bb_id_pass);
 
 	this->server	  = obj.server;
 	this->port	  = obj.port;
@@ -1098,6 +1123,7 @@ cmdline_opt_values::operator=(cmdline_opt_values &&obj) noexcept
 	this->rl_name	  = obj.rl_name;
 	this->hostname	  = obj.hostname;
 	this->config_file = obj.config_file;
+	this->bb_id_pass  = obj.bb_id_pass;
 
 	obj.server =
 	obj.port =
@@ -1106,7 +1132,8 @@ cmdline_opt_values::operator=(cmdline_opt_values &&obj) noexcept
 	obj.username =
 	obj.rl_name =
 	obj.hostname =
-	obj.config_file = nullptr;
+	obj.config_file =
+	obj.bb_id_pass = nullptr;
 
 	return *this;
 }
@@ -1123,6 +1150,7 @@ cmdline_opt_values::cmdline_opt_values(cmdline_opt_values &&obj) noexcept
     , rl_name(obj.rl_name)
     , hostname(obj.hostname)
     , config_file(obj.config_file)
+    , bb_id_pass(obj.bb_id_pass)
 {
 	obj.server =
 	obj.port =
@@ -1131,7 +1159,8 @@ cmdline_opt_values::cmdline_opt_values(cmdline_opt_values &&obj) noexcept
 	obj.username =
 	obj.rl_name =
 	obj.hostname =
-	obj.config_file = nullptr;
+	obj.config_file =
+	obj.bb_id_pass = nullptr;
 }
 
 /**
