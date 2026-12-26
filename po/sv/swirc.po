@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: swirc 3.5.9\n"
 "Report-Msgid-Bugs-To: https://github.com/uhlin/swirc/issues\n"
 "POT-Creation-Date: 2026-12-26 23:27+0100\n"
-"PO-Revision-Date: 2026-10-31 09:13+0100\n"
+"PO-Revision-Date: 2026-12-26 23:41+0100\n"
 "Last-Translator: Markus Uhlin <markus@nifty-networks.net>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -525,26 +525,24 @@ msgstr "Du är nu en IRC operatör!"
 
 #: ../src/events/welcome.cpp:75
 msgid "BitlBee identification password sent!"
-msgstr ""
+msgstr "Identifieringslösenord för BitlBee har skickats!"
 
 #: ../src/events/welcome.cpp:96
 #, c-format
 msgid "The IRC server sent event welcome (%s) twice! Killing the connection..."
-msgstr ""
+msgstr "IRC servern skickade välkomsthändelsen (%s) två gånger! Avslutar anslutningen..."
 
 #: ../src/events/welcome.cpp:121
-#, fuzzy
 msgid "unable to set the server hostname"
-msgstr "kan inte hitta sändningsobjektet"
+msgstr "kan inte ange serverns värdnamn"
 
 #: ../src/events/welcome.cpp:131
-#, fuzzy
 msgid "no nickname"
-msgstr "%s: inget smeknamn"
+msgstr "inget smeknamn"
 
 #: ../src/events/welcome.cpp:133
 msgid "no message"
-msgstr ""
+msgstr "inget meddelande"
 
 #: ../src/include/commandhelp.h:44
 msgid "usage: /admin [target]"
@@ -1908,7 +1906,7 @@ msgstr "    -?, --help           Skriv ut hjälp\n"
 
 #: ../src/main.cpp:170
 msgid "    -B <password>        BitlBee identification password\n"
-msgstr ""
+msgstr "    -B <password>        Lösenord för identifiering i BitlBee\n"
 
 #: ../src/main.cpp:171
 msgid "    -C                   Do not change color definitions\n"
