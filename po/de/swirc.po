@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: swirc 3.5.9\n"
 "Report-Msgid-Bugs-To: https://github.com/uhlin/swirc/issues\n"
 "POT-Creation-Date: 2026-12-26 23:27+0100\n"
-"PO-Revision-Date: 2026-02-21 19:08+0100\n"
+"PO-Revision-Date: 2026-12-27 00:24+0100\n"
 "Last-Translator: Markus Uhlin <markus@nifty-networks.net>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
 "Language: de\n"
@@ -535,17 +535,16 @@ msgid "The IRC server sent event welcome (%s) twice! Killing the connection..."
 msgstr ""
 
 #: ../src/events/welcome.cpp:121
-#, fuzzy
 msgid "unable to set the server hostname"
-msgstr "Das Sendeobjekt konnte nicht gefunden werden"
+msgstr "Der Server Hostname konnte nicht festgelegt werden"
 
 #: ../src/events/welcome.cpp:131
 msgid "no nickname"
-msgstr ""
+msgstr "kein Spitzname"
 
 #: ../src/events/welcome.cpp:133
 msgid "no message"
-msgstr ""
+msgstr "keine Nachricht"
 
 #: ../src/include/commandhelp.h:44
 msgid "usage: /admin [target]"
@@ -1728,11 +1727,11 @@ msgstr ""
 
 #: ../src/main.cpp:167
 msgid "    -4                   Use IPv4 addresses only\n"
-msgstr "    -4                   Nur IPv4-Adressen verwenden\n"
+msgstr "    -4                   Nur IPv4 Adressen verwenden\n"
 
 #: ../src/main.cpp:168
 msgid "    -6                   Use IPv6 addresses only\n"
-msgstr "    -6                   Nur IPv6-Adressen verwenden\n"
+msgstr "    -6                   Nur IPv6 Adressen verwenden\n"
 
 #: ../src/main.cpp:169
 msgid "    -?, --help           Output help\n"
@@ -1740,7 +1739,7 @@ msgstr "    -?, --help           Hilfe anzeigen\n"
 
 #: ../src/main.cpp:170
 msgid "    -B <password>        BitlBee identification password\n"
-msgstr ""
+msgstr "    -B <password>        BitlBee Identifikationspasswort\n"
 
 #: ../src/main.cpp:171
 msgid "    -C                   Do not change color definitions\n"
@@ -1749,7 +1748,7 @@ msgstr "    -C                   Farbdefinitionen nicht ändern\n"
 #: ../src/main.cpp:172
 msgid "    -P                   Permanently disable SASL authentication\n"
 msgstr ""
-"    -P                   SASL-Authentifizierung dauerhaft deaktivieren\n"
+"    -P                   SASL Authentifizierung dauerhaft deaktivieren\n"
 
 #: ../src/main.cpp:173
 msgid "    -R                   Disable TLS/SSL peer verification\n"
@@ -1771,7 +1770,7 @@ msgstr "    -X                   Alle IRCv3 Erweiterungen deaktivieren\n"
 
 #: ../src/main.cpp:181
 msgid "    -c <server[:port]>   Connect to IRC server\n"
-msgstr "    -c <server[:port]>   Mit IRC-Server verbinden\n"
+msgstr "    -c <server[:port]>   Mit IRC Server verbinden\n"
 
 #: ../src/main.cpp:182
 msgid "    -d                   Debug logging\n"
@@ -1779,7 +1778,7 @@ msgstr "    -d                   Debug Protokollierung\n"
 
 #: ../src/main.cpp:183
 msgid "    -h <hostname>        Sets the bind host\n"
-msgstr "    -h <hostname>        Legt den Bind-Host fest\n"
+msgstr "    -h <hostname>        Legt den Bind Host fest\n"
 
 #: ../src/main.cpp:184
 msgid "    -i                   Turn on Internet Citizen's Band mode\n"
@@ -1798,7 +1797,7 @@ msgstr "    -n <nickname>        Online Nickname\n"
 msgid ""
 "    -p                   Query for server password (for private servers)\n"
 msgstr ""
-"    -p                   Server-Passwort anfordern (für private Server)\n"
+"    -p                   Server Passwort anfordern (für private Server)\n"
 
 #: ../src/main.cpp:188
 msgid "    -r <rl name>         Your real name\n"
@@ -1810,7 +1809,7 @@ msgstr "    -u <username>        Dein Benutzername\n"
 
 #: ../src/main.cpp:190
 msgid "    -v, --version        Output Swirc version\n"
-msgstr "    -v, --version        Swirc-Version anzeigen\n"
+msgstr "    -v, --version        Swirc Version anzeigen\n"
 
 #: ../src/main.cpp:191
 msgid "    -x <config>          Config file\n"
