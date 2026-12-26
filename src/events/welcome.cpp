@@ -93,8 +93,8 @@ event_welcome(struct irc_message_compo *compo)
 		} else {
 			err_log(EPROTO, "event_welcome(%s): warning: "
 			    "already received welcome", compo->command);
-			printtext_print("warn", "The IRC server sent event "
-			    "welcome (%s) twice! Killing the connection...",
+			printtext_print("warn", _("The IRC server sent event "
+			    "welcome (%s) twice! Killing the connection..."),
 			    compo->command);
 			net_kill_connection();
 			return;
@@ -118,8 +118,8 @@ event_welcome(struct irc_message_compo *compo)
 		if (*srv_host == ':')
 			srv_host++;
 		if (strings_match(srv_host, "")) {
-			throw std::runtime_error("unable to set "
-			    "server hostname");
+			throw std::runtime_error(_("unable to set the server "
+			    "hostname"));
 		}
 
 		irc_set_server_hostname(srv_host);
@@ -128,9 +128,9 @@ event_welcome(struct irc_message_compo *compo)
 			throw std::runtime_error("strFeed");
 
 		if ((nick = strtok_r(compo->params, "\n", &state)) == nullptr)
-			throw std::runtime_error("no nickname");
+			throw std::runtime_error(_("no nickname"));
 		else if ((msg = strtok_r(nullptr, "\n", &state)) == nullptr)
-			throw std::runtime_error("no message");
+			throw std::runtime_error(_("no message"));
 
 		irc_set_my_nickname(nick);
 
