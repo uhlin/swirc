@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: swirc 3.5.9\n"
 "Report-Msgid-Bugs-To: https://github.com/uhlin/swirc/issues\n"
 "POT-Creation-Date: 2026-12-26 23:27+0100\n"
-"PO-Revision-Date: 2026-02-21 19:12+0100\n"
+"PO-Revision-Date: 2026-12-27 00:07+0100\n"
 "Last-Translator: Markus Uhlin <markus@nifty-networks.net>\n"
 "Language-Team: French <traduc@traduc.org>\n"
 "Language: fr\n"
@@ -534,17 +534,16 @@ msgid "The IRC server sent event welcome (%s) twice! Killing the connection..."
 msgstr ""
 
 #: ../src/events/welcome.cpp:121
-#, fuzzy
 msgid "unable to set the server hostname"
-msgstr "impossible de trouver l'objet d'envoi"
+msgstr "impossible de définir le nom d’hôte du serveur"
 
 #: ../src/events/welcome.cpp:131
 msgid "no nickname"
-msgstr ""
+msgstr "aucun surnom"
 
 #: ../src/events/welcome.cpp:133
 msgid "no message"
-msgstr ""
+msgstr "aucun message"
 
 #: ../src/include/commandhelp.h:44
 msgid "usage: /admin [target]"
@@ -1751,7 +1750,7 @@ msgstr "    -?, --help           Afficher l'aide\n"
 
 #: ../src/main.cpp:170
 msgid "    -B <password>        BitlBee identification password\n"
-msgstr ""
+msgstr "    -B <password>        Mot de passe d'identification BitlBee"
 
 #: ../src/main.cpp:171
 msgid "    -C                   Do not change color definitions\n"
