@@ -33,6 +33,7 @@ INPUTFILES = $(COMMANDS_DIR)colormap.cpp\
 	$(EVENTS_DIR)chghost.cpp\
 	$(EVENTS_DIR)invite.cpp\
 	$(EVENTS_DIR)misc.cpp\
+	$(EVENTS_DIR)welcome.cpp\
 	$(SRC_DIR)include/commandhelp.h\
 	$(SRC_DIR)interpreter.cpp\
 	$(SRC_DIR)io-loop.c\
