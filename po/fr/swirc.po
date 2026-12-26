@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: swirc 3.5.9\n"
 "Report-Msgid-Bugs-To: https://github.com/uhlin/swirc/issues\n"
 "POT-Creation-Date: 2026-12-26 23:27+0100\n"
-"PO-Revision-Date: 2026-12-27 00:07+0100\n"
+"PO-Revision-Date: 2026-12-27 00:15+0100\n"
 "Last-Translator: Markus Uhlin <markus@nifty-networks.net>\n"
 "Language-Team: French <traduc@traduc.org>\n"
 "Language: fr\n"
@@ -1750,7 +1750,7 @@ msgstr "    -?, --help           Afficher l'aide\n"
 
 #: ../src/main.cpp:170
 msgid "    -B <password>        BitlBee identification password\n"
-msgstr "    -B <password>        Mot de passe d'identification BitlBee"
+msgstr "    -B <password>        Mot de passe d'identification BitlBee\n"
 
 #: ../src/main.cpp:171
 msgid "    -C                   Do not change color definitions\n"
