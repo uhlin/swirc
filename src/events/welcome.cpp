@@ -65,17 +65,6 @@ autojoin()
 	}
 }
 
-static void
-send_password(CSTRING p_pass)
-{
-	static CSTRING to_who = "&bitlbee";
-
-	if (net_send("PRIVMSG %s: identify %s", to_who, p_pass) > 0) {
-		printtext_print("success", "%s",
-		    _("BitlBee identification password sent!"));
-	}
-}
-
 void
 event_welcome(struct irc_message_compo *compo)
 {
@@ -143,12 +132,8 @@ event_welcome(struct irc_message_compo *compo)
 		event_welcome_signalit();
 		g_received_welcome = true;
 
-		if (!g_icb_mode) {
+		if (!g_icb_mode)
 			autojoin();
-
-			if (g_cmdline_opts->bb_id_pass)
-				send_password(g_cmdline_opts->bb_id_pass);
-		}
 	} catch (const std::runtime_error &e) {
 		printtext_context_init(&ctx, g_status_window,
 		    TYPE_SPEC1_FAILURE, true);

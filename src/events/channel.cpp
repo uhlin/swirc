@@ -60,6 +60,8 @@ struct quit_context {
 	CSTRING		nick, user, host;
 };
 
+static CSTRING	BitlBeeChan = "&bitlbee";
+
 static void	auto_op(CSTRING, CSTRING) NONNULL;
 static void	handle_quit(PIRC_WINDOW, PPRINTTEXT_CONTEXT,
 		    struct quit_context *) NONNULL;
@@ -149,6 +151,15 @@ join_perform_some_tasks(CSTRING channel, CSTRING nick, CSTRING account,
 }
 
 static void
+send_password(CSTRING p_pass)
+{
+	if (net_send("PRIVMSG %s :identify %s", BitlBeeChan, p_pass) > 0) {
+		printtext_print("success", "%s",
+		    _("BitlBee identification password sent!"));
+	}
+}
+
+static void
 chk_split(CSTRING nick, CSTRING channel, netsplit *&split)
 {
 	if (!netsplit_db_empty() &&
@@ -211,6 +222,12 @@ event_join(struct irc_message_compo *compo)
 			channel++;
 
 		join_perform_some_tasks(channel, nick, account, rl_name);
+
+		if (strings_match_ignore_case(channel, BitlBeeChan) &&
+		    strings_match_ignore_case(nick, g_my_nickname) &&
+		    g_cmdline_opts->bb_id_pass != nullptr)
+			send_password(g_cmdline_opts->bb_id_pass);
+
 		chk_split(nick, channel, split);
 
 		if (split == nullptr &&
