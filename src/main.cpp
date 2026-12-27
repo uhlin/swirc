@@ -338,16 +338,43 @@ print_help(CSTRING exe)
 		PUTS(_(*ppcc));
 }
 
+static bool
+check_passwd_limits(CSTRING p_passwd, std::string &p_err_reason)
+{
+	const size_t	MINPASS = 1;
+	const size_t	MAXPASS = 100;
+	size_t		len;
+
+	if (p_passwd == nullptr || strings_match(p_passwd, "")) {
+		p_err_reason.assign("no password");
+		return false;
+	} else if (!is_printable(p_passwd)) {
+		p_err_reason.assign("contains non-printable chars");
+		return false;
+	} else if ((len = strlen(p_passwd)) < MINPASS) {
+		p_err_reason.assign("too short");
+		return false;
+	} else if (len > MAXPASS) {
+		p_err_reason.assign("too long");
+		return false;
+	}
+
+	return true;
+}
+
 /**
  * Option 'B' (BitlBee identification password)
  */
 static void
 case_bb_id_pass()
 {
-	static bool been_case = false;
+	static bool	been_case = false;
+	std::string	err_reason("");
 
 	if (been_case)
 		DUP_OPTION_ERR('B');
+	if (!check_passwd_limits(g_option_arg, err_reason))
+		err_quit("%s: error: %s", __func__, err_reason.c_str());
 	g_cmdline_opts->bb_id_pass = sw_strdup(g_option_arg);
 	been_case = true;
 }
@@ -469,12 +496,16 @@ case_nickname()
 static void
 case_password(const bool interactive)
 {
-	static bool been_case = false;
+	static bool	been_case = false;
+	std::string	err_reason("");
 
 	if (been_case)
 		DUP_OPTION_ERR(interactive ? 'p' : 'W');
-	if (!interactive)
+	if (!interactive) {
+		if (!check_passwd_limits(g_option_arg, err_reason))
+			err_quit("%s: error: %s", __func__, err_reason.c_str());
 		g_cmdline_opts->passwd = sw_strdup(g_option_arg);
+	}
 
 	g_connection_password = been_case = true;
 }
