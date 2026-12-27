@@ -67,6 +67,7 @@ static void	handle_quit(PIRC_WINDOW, PPRINTTEXT_CONTEXT,
 		    struct quit_context *) NONNULL;
 static bool	is_netsplit(CSTRING, std::string &, std::string &) NONNULL;
 static void	maintain_channel_stats(const char *, const char *) NONNULL;
+static void	send_password(CSTRING) NONNULL;
 
 /* event_chan_hp: 328
 
