@@ -35,6 +35,7 @@
 #include <sys/stat.h>
 
 #include <climits>
+#include <ctime>
 #ifdef WIN32
 #include <io.h>
 #endif
@@ -1185,7 +1186,16 @@ print_complete(CSTRING path, double part, double total, bool (&state)[3])
 		printtext_print("success", "%s: %.2f%% complete", path, val);
 		state[0] = true;
 	} else {
+#if defined(UNIX)
+		static const struct timespec ts = {
+			.tv_sec	 = 0,
+			.tv_nsec = 100,
+		};
+
+		(void) nanosleep(&ts, nullptr);
+#elif defined(WIN32)
 		napms(1);
+#endif
 	}
 }
 
