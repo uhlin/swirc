@@ -91,8 +91,9 @@ event_welcome(struct irc_message_compo *compo)
 
 			g_invoked_by_znc_jump_net = false;
 		} else {
-			err_log(EPROTO, "event_welcome(%s): warning: "
-			    "already received welcome", compo->command);
+			err_log(EPROTO,
+			    "%s(%s): warning: already received welcome",
+			    __func__, compo->command);
 			printtext_print("warn", _("The IRC server sent event "
 			    "welcome (%s) twice! Killing the connection..."),
 			    compo->command);
