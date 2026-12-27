@@ -43,6 +43,7 @@ All notable changes to this project will be documented in this file.
 - **Usage** of fixed width integer types.
 - **Usage** of initializer lists.
 - **Usage** of range-based for loops.
+- And more...
 
 ## [3.5.9] - 2026-02-22 ##
 - **Added** command `/userhost` and event 302 (`RPL_USERHOST`).
