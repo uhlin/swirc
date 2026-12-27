@@ -110,6 +110,13 @@ static stringarray_t znc_commands = {
 	"Restart",
 	"Restart ",
 
+	// blockuser
+	"*blockuser ",
+	"*blockuser Block ",
+	"*blockuser Unblock ",
+	"*blockuser List",
+	"*blockuser Help",
+
 	// controlpanel
 	"*controlpanel ",
 	"*controlpanel AddCTCP ",
