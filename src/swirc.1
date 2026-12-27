@@ -3,7 +3,7 @@
 .\" SPDX-FileCopyrightText: Copyright 2016-2026 Markus Uhlin
 .\" SPDX-License-Identifier: ISC
 .\"
-.Dd April 8, 2026
+.Dd December 27, 2026
 .Dt SWIRC 1
 .Os
 .Sh NAME
@@ -13,6 +13,7 @@
 .Nm swirc
 .Bk -words
 .Op Fl 46?CPRSXdipv
+.Op Fl B Ar password
 .Op Fl W Ar password
 .Op Fl c Ar server[:port]
 .Op Fl h Ar hostname
@@ -34,6 +35,17 @@ Use IPv4 addresses only
 Use IPv6 addresses only
 .It Fl ?
 Output help
+.It Fl B Ar password
+.Lk https://www.bitlbee.org/ BitlBee
+identification password.
+.Pp
+\fIBitlBee\fP is a proxy which accepts connections from any IRC client
+and allows you to communicate using several other protocols, including
+\fBXMPP\fP aka \fBJabber\fP.
+.Pp
+\fBATTENTION\fP: Do NOT use this flag on a public computer.
+See the note of
+.Fl W .
 .It Fl C
 Do not change color definitions.
 If the terminal used to run
