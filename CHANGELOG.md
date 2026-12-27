@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file.
 - **Added** option `ftp_ssl_reuse` (bool). Defaults to yes.
 - **Added** safe `time_t` conversions.
 - **Added** `strtol()` error checking. Multiple occurrences.
+- **Changed** the program to distinguish between singular and plural for
+  time units as well as channels statistics.
 - **Changed** the program to output its uptime right before exit.
 - **Changed** the program to output the ICB/IRC start and stop time.
 - Did code improvements.
@@ -41,11 +43,6 @@ All notable changes to this project will be documented in this file.
 - **Usage** of fixed width integer types.
 - **Usage** of initializer lists.
 - **Usage** of range-based for loops.
-
-### Windows ###
-- **Upgraded** to [Curl](https://curl.se/) 8.23.0
-- **Upgraded** to [Hunspell](https://hunspell.github.io/) 1.7.6
-- **Upgraded** to [LibreSSL](https://www.libressl.org/) 4.4.0
 
 ## [3.5.9] - 2026-02-22 ##
 - **Added** command `/userhost` and event 302 (`RPL_USERHOST`).
