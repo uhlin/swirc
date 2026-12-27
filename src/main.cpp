@@ -448,8 +448,8 @@ case_icb()
 static void
 case_join()
 {
+	auto		 last = const_cast<char *>("");
 	char		*cp;
-	char		*last = const_cast<char *>("");
 	static bool	 been_case = false;
 
 	if (been_case)
