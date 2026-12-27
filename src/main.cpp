@@ -342,7 +342,7 @@ static bool
 check_passwd_limits(CSTRING p_passwd, std::string &p_err_reason)
 {
 	const size_t	MINPASS = 1;
-	const size_t	MAXPASS = 100;
+	const size_t	MAXPASS = 120;
 	size_t		len;
 
 	if (p_passwd == nullptr || strings_match(p_passwd, "")) {
