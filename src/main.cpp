@@ -57,6 +57,7 @@
 #include <stdexcept>
 
 #include "assertAPI.h"
+#include "crypt.h"
 #include "curses-funcs.h"
 #include "cursesInit.h"
 #include "dataClassify.h"
@@ -1023,13 +1024,15 @@ cmdline_opt_values::~cmdline_opt_values()
 {
 	free(this->server);
 	free(this->port);
-	free(this->passwd);
+	if (this->passwd)
+		crypt_freezero(this->passwd, strlen(this->passwd));
 	free(this->nickname);
 	free(this->username);
 	free(this->rl_name);
 	free(this->hostname);
 	free(this->config_file);
-	free(this->bb_id_pass);
+	if (this->bb_id_pass)
+		crypt_freezero(this->bb_id_pass, strlen(this->bb_id_pass));
 }
 
 /*
@@ -1107,13 +1110,15 @@ cmdline_opt_values::operator=(cmdline_opt_values &&obj) noexcept
 
 	free(this->server);
 	free(this->port);
-	free(this->passwd);
+	if (this->passwd)
+		crypt_freezero(this->passwd, strlen(this->passwd));
 	free(this->nickname);
 	free(this->username);
 	free(this->rl_name);
 	free(this->hostname);
 	free(this->config_file);
-	free(this->bb_id_pass);
+	if (this->bb_id_pass)
+		crypt_freezero(this->bb_id_pass, strlen(this->bb_id_pass));
 
 	this->server	  = obj.server;
 	this->port	  = obj.port;
