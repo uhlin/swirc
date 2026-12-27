@@ -35,6 +35,7 @@ All notable changes to this project will be documented in this file.
   - **Added** the [WonderNet](https://www.wondernet.nu/) network.
   - **Deleted** invalid servers.
 - **Updated** the `/znc` auto-complete commands.
+- **Usage** of `crypt_freezero()`.
 - **Usage** of `fopen_s()`.
 - **Usage** of fixed width integer types.
 - **Usage** of initializer lists.
