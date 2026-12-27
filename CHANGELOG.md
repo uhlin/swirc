@@ -12,10 +12,11 @@ All notable changes to this project will be documented in this file.
 - **Added** option `ftp_ssl_reuse` (bool). Defaults to yes.
 - **Added** safe `time_t` conversions.
 - **Added** `strtol()` error checking. Multiple occurrences.
-- **Changed** the program to distinguish between singular and plural for
-  time units as well as channels statistics.
-- **Changed** the program to output its uptime right before exit.
-- **Changed** the program to output the ICB/IRC start and stop time.
+- **Changed** the program to:
+  - Distinguish between singular and plural for time units as well as
+    channels statistics.
+  - Output its uptime right before exit.
+  - Output the ICB/IRC start and stop time.
 - Did code improvements.
 - **Ensured** that division and remainder ops do not result in
   divide-by-zero errors (INT33-C).
