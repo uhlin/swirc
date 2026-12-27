@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: swirc 3.5.9\n"
 "Report-Msgid-Bugs-To: https://github.com/uhlin/swirc/issues\n"
-"POT-Creation-Date: 2026-12-26 23:27+0100\n"
+"POT-Creation-Date: 2026-12-27 01:00+0100\n"
 "PO-Revision-Date: 2026-12-27 00:13+0100\n"
 "Last-Translator: Markus Uhlin <markus@nifty-networks.net>\n"
 "Language-Team: Finnish <translation-team-fi@lists.sourceforge.net>\n"
@@ -402,17 +402,21 @@ msgstr "%s%s%c %s%s@%s%s ei ole enää merkitty poissa olevaksi!"
 msgid "%s%s%c %s%s@%s%s has been marked as being away (%s)"
 msgstr "%s%s%c %s%s@%s%s on merkitty poissa olevaksi (%s)"
 
-#: ../src/events/channel.cpp:101
+#: ../src/events/channel.cpp:103
 #, c-format
 msgid "Homepage for %s%s%s%c%s: %s"
 msgstr "Kotisivu %s%s%s%c%s: %s"
 
-#: ../src/events/channel.cpp:224
+#: ../src/events/channel.cpp:158
+msgid "BitlBee identification password sent!"
+msgstr ""
+
+#: ../src/events/channel.cpp:241
 #, c-format
 msgid "%s%s%c %s%s@%s%s has joined %s%s%c"
 msgstr "%s%s%c %s%s@%s%s on liittynyt %s%s%c"
 
-#: ../src/events/channel.cpp:309
+#: ../src/events/channel.cpp:326
 #, c-format
 msgid "%s was kicked from %s%s%c by %s%s%c %s%s%s"
 msgstr "%s potkaistiin kohteesta %s%s%c / %s%s%c %s%s%s"
@@ -420,47 +424,47 @@ msgstr "%s potkaistiin kohteesta %s%s%c / %s%s%c %s%s%s"
 #.
 #. * User mode
 #.
-#: ../src/events/channel.cpp:581
+#: ../src/events/channel.cpp:598
 #, c-format
 msgid "Mode change %s%s%s for user %c%s%c"
 msgstr "Tilamuutos %s%s%s käyttäjälle %c%s%c"
 
-#: ../src/events/channel.cpp:589
+#: ../src/events/channel.cpp:606
 #, c-format
 msgid "mode/%s%s%s%c%s %s%s%s by %s%s%c"
 msgstr "tila/%s%s%s%c%s %s%s%s / %s%s%c"
 
-#: ../src/events/channel.cpp:704
+#: ../src/events/channel.cpp:721
 #, c-format
 msgid "%s%s%c is now known as %s %s%s%c"
 msgstr "%s%s%c tunnetaan nykyään nimellä %s %s%s%c"
 
-#: ../src/events/channel.cpp:786
+#: ../src/events/channel.cpp:803
 #, c-format
 msgid "%s%s%c %s%s@%s%s has left %s%s%c %s%s%s"
 msgstr "%s%s%c %s%s@%s%s on lähtenyt %s%s%c %s%s%s"
 
-#: ../src/events/channel.cpp:919
+#: ../src/events/channel.cpp:936
 #, c-format
 msgid "%s%s%c %s%s@%s%s has quit %s%s%s"
 msgstr "%s%s%c %s%s@%s%s on lopettanut %s%s%s"
 
-#: ../src/events/channel.cpp:1014
+#: ../src/events/channel.cpp:1031
 #, c-format
 msgid "Topic for %s%s%s%c%s: %s"
 msgstr "Aihe: %s%s%s%c%s: %s"
 
-#: ../src/events/channel.cpp:1074
+#: ../src/events/channel.cpp:1091
 #, c-format
 msgid "%c%s%c changed the topic of %c%s%c to: %s"
 msgstr "%c%s%c muutti kohteen %c%s%c aiheen: %s"
 
-#: ../src/events/channel.cpp:1163
+#: ../src/events/channel.cpp:1180
 #, c-format
 msgid "Topic set by %c%s%c %s%s@%s%s %s%s%s"
 msgstr "Aiheen on asettanut %c%s%c %s%s@%s%s %s%s%s"
 
-#: ../src/events/channel.cpp:1169
+#: ../src/events/channel.cpp:1186
 #, c-format
 msgid "Topic set by %c%s%c %s%s%s"
 msgstr "Aiheen on asettanut %c%s%c %s%s%s"
@@ -525,24 +529,20 @@ msgstr "Yhteyttä katkaistaan..."
 msgid "You're now an IRC operator!"
 msgstr "Olet nyt IRC operaattori!"
 
-#: ../src/events/welcome.cpp:75
-msgid "BitlBee identification password sent!"
-msgstr ""
-
-#: ../src/events/welcome.cpp:96
+#: ../src/events/welcome.cpp:85
 #, c-format
 msgid "The IRC server sent event welcome (%s) twice! Killing the connection..."
 msgstr ""
 
-#: ../src/events/welcome.cpp:121
+#: ../src/events/welcome.cpp:110
 msgid "unable to set the server hostname"
 msgstr "palvelimen isäntänimeä ei voitu asettaa"
 
-#: ../src/events/welcome.cpp:131
+#: ../src/events/welcome.cpp:120
 msgid "no nickname"
 msgstr "ei lempinimeä"
 
-#: ../src/events/welcome.cpp:133
+#: ../src/events/welcome.cpp:122
 msgid "no message"
 msgstr "ei viestiä"
 
