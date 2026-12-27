@@ -154,6 +154,8 @@ join_perform_some_tasks(CSTRING channel, CSTRING nick, CSTRING account,
 static void
 send_password(CSTRING p_pass)
 {
+	if (g_icb_mode)
+		return;
 	if (net_send("PRIVMSG %s :identify %s", BitlBeeChan, p_pass) > 0) {
 		printtext_print("success", "%s",
 		    _("BitlBee identification password sent!"));
