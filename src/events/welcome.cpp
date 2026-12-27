@@ -65,6 +65,17 @@ autojoin()
 	}
 }
 
+static void
+handle_exception_common(CSTRING p_func, CSTRING p_command, CSTRING p_what)
+{
+	PRINTTEXT_CONTEXT	ctx;
+
+	printtext_context_init(&ctx, g_status_window, TYPE_SPEC1_FAILURE, true);
+	printtext(&ctx, "%s(%s): fatal: %s", p_func, p_command, p_what);
+	net_request_disconnect();
+	event_welcome_signalit();
+}
+
 void
 event_welcome(struct irc_message_compo *compo)
 {
@@ -134,12 +145,13 @@ event_welcome(struct irc_message_compo *compo)
 
 		if (!g_icb_mode)
 			autojoin();
+	} catch (const std::bad_alloc &e) {
+		err_exit(ENOMEM, "%s: %s", __func__, e.what());
 	} catch (const std::runtime_error &e) {
-		printtext_context_init(&ctx, g_status_window,
-		    TYPE_SPEC1_FAILURE, true);
-		printtext(&ctx, "event_welcome(%s): fatal: %s", compo->command,
+		handle_exception_common(__func__, compo->command,
 		    e.what());
-		net_request_disconnect();
-		event_welcome_signalit();
+	} catch (...) {
+		handle_exception_common(__func__, compo->command,
+		    "unknown exception");
 	}
 }
