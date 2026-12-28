@@ -121,13 +121,15 @@ recv_and_check_plain(struct network_recv_context *p_ctx, char *p_buf,
 	int	bytes_received;
 	int	iout = 0;
 
-	if (!size_to_int_v2(p_sz, &iout))
+	if (!size_to_int_v2(p_sz, &iout) ||
+	    iout != static_cast<int>(p_sz))
 		return false;
 
 	BZERO(p_buf, iout);
 	bytes_received = net_recv_plain(p_ctx, p_buf, iout - 1);
 
-	if (bytes_received <= 0)
+	if (bytes_received <= 0 ||
+	    bytes_received >= iout)
 		return false;
 	if (memchr(p_buf, 0, bytes_received) != nullptr)
 		destroy_null_bytes_exported(p_buf, bytes_received);
@@ -170,13 +172,14 @@ recv_and_check_tls(struct network_recv_context *p_ctx, char *p_buf,
 			return false;
 	}
 
-	if (!size_to_int_v2(p_sz, &iout))
+	if (!size_to_int_v2(p_sz, &iout) ||
+	    iout != static_cast<int>(p_sz))
 		return false;
 
 	BZERO(p_buf, iout);
 
 	bufptr = p_buf;
-	buflen = iout;
+	buflen = (iout - 1);
 	bytes_received = 0;
 
 	do {
@@ -188,6 +191,8 @@ recv_and_check_tls(struct network_recv_context *p_ctx, char *p_buf,
 		ERR_clear_error();
 
 		if ((ret = SSL_read(p_ssl, bufptr, buflen)) > 0) {
+			if (ret > buflen)
+				sw_assert_not_reached();
 			if (BIO_flush(SSL_get_rbio(p_ssl)) != 1)
 				debug("%s: error flushing read bio", __func__);
 			bytes_received += ret;
@@ -211,7 +216,8 @@ recv_and_check_tls(struct network_recv_context *p_ctx, char *p_buf,
 		UNUSED_VAR(buflen);
 	} while (false); /* buflen > 0 && SSL_pending(p_ssl) */
 
-	if (bytes_received <= 0)
+	if (bytes_received <= 0 ||
+	    bytes_received >= iout)
 		return false;
 	if (memchr(p_buf, 0, bytes_received) != nullptr)
 		destroy_null_bytes_exported(p_buf, bytes_received);
@@ -1231,7 +1237,8 @@ recv_bytes_tls(struct network_recv_context *p_ctx, char *p_buf, size_t p_sz,
 			return 0;
 	}
 
-	if (!size_to_int_v2(p_sz, &iout))
+	if (!size_to_int_v2(p_sz, &iout) ||
+	    iout != static_cast<int>(p_sz))
 		return -1;
 
 	BZERO(p_buf, iout);
@@ -1249,6 +1256,8 @@ recv_bytes_tls(struct network_recv_context *p_ctx, char *p_buf, size_t p_sz,
 		ERR_clear_error();
 
 		if ((ret = SSL_read(p_ssl, bufptr, buflen)) > 0) {
+			if (ret > buflen)
+				sw_assert_not_reached();
 			if (BIO_flush(SSL_get_rbio(p_ssl)) != 1)
 				debug("%s: error flushing read bio", __func__);
 			bytes_received += ret;
@@ -1340,6 +1349,8 @@ ftp_data_conn::get_file(void)
 		}
 
 		if (bytes_received > 0) {
+			if (bytes_received >= static_cast<int>(sizeof this->buf))
+				sw_assert_not_reached();
 			if (fwrite(this->buf, 1, bytes_received,
 			    this->fileptr) !=
 			    static_cast<size_t>(bytes_received)) {
