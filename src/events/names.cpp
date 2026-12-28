@@ -166,9 +166,9 @@ name_chars_ok(CSTRING name)
 static inline bool
 name_len_ok(CSTRING name)
 {
-	constexpr size_t maxlen = 45;
+	constexpr size_t MAXLEN = 45;
 
-	return (xstrnlen(name, maxlen + 1) <= maxlen);
+	return (xstrnlen(name, MAXLEN + 1) <= MAXLEN);
 }
 
 static int
