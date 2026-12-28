@@ -157,7 +157,7 @@ netsplit::remove_nick(CSTRING p_nick)
 /*
  * The Netsplit database
  */
-static std::vector<netsplit *> netsplit_db;
+static std::vector<netsplit *> netsplit_db = std::vector<netsplit *>();
 
 /*
  * Creates a new Netsplit
@@ -251,8 +251,8 @@ void
 netsplit_run_bkgd_task(void)
 {
 	PRINTTEXT_CONTEXT			ptext_ctx;
-	static const time_t			keep_split_secs = 900;
-	static const time_t			secs_split_stop = 5;
+	static constexpr time_t			keep_split_secs = 900;
+	static constexpr time_t			secs_split_stop = 5;
 	std::vector<netsplit *>::iterator	it;
 
 	if (netsplit_db.empty())
