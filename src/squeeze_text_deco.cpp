@@ -38,10 +38,10 @@
 #include "printtext.h"
 #include "strHand.h"
 
-static const uint16_t	MBS_SIZE = 6144;
-static const uint16_t	TMP_SIZE = 4096;
+static constexpr uint16_t	MBS_SIZE = 6144;
+static constexpr uint16_t	TMP_SIZE = 4096;
 
-static const char reject[] =
+static constexpr char reject[] =
     TXT_BLINK
     TXT_BOLD
     TXT_NORMAL
