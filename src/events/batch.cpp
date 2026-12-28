@@ -79,7 +79,7 @@ private:
 	batch_t		type;
 };
 
-static std::vector<batch> batch_db;
+static std::vector<batch> batch_db = std::vector<batch>();
 
 static bool
 save_backlogs_to_disk_yesno(CSTRING label)
