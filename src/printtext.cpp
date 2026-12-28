@@ -401,10 +401,10 @@ case_bold(WINDOW *win, bool *is_bold)
 static UCHARPTR
 convert_wc(wchar_t wc, size_t &bytes_out)
 {
-	const size_t	 size = MB_LEN_MAX;
-	auto		 mbs = static_cast<UCHARPTR>(xmalloc(size + 1));
-	mbstate_t	 ps;
-	size_t		 bytes_written = 0;
+	constexpr size_t	size = MB_LEN_MAX;
+	auto			mbs = static_cast<UCHARPTR>(xmalloc(size + 1));
+	mbstate_t		ps;
+	size_t			bytes_written = 0;
 
 	BZERO(&ps, sizeof(mbstate_t));
 	mbs[size] = '\0';
