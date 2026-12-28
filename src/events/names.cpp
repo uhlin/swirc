@@ -150,7 +150,7 @@ already_is_in_names_hash(CSTRING nick, PIRC_WINDOW window)
 static inline bool
 name_chars_ok(CSTRING name)
 {
-	static chararray_t chars =
+	constexpr char chars[] =
 	    "!#$'()*,-./0123456789:;<=>?"
 	    "ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"
 	    "abcdefghijklmnopqrstuvwxyz{|}";
@@ -166,7 +166,7 @@ name_chars_ok(CSTRING name)
 static inline bool
 name_len_ok(CSTRING name)
 {
-	static const size_t maxlen = 45;
+	constexpr size_t maxlen = 45;
 
 	return (xstrnlen(name, maxlen + 1) <= maxlen);
 }
@@ -337,7 +337,7 @@ cmd_stats(CSTRING data)
 {
 	PIRC_WINDOW		win;
 	PRINTTEXT_CONTEXT	ptext_ctx;
-	static chararray_t	cmd = "/stats";
+	constexpr char		cmd[] = "/stats";
 
 	if (strings_match(data, "")) {
 		if (!is_irc_channel(ACTWINLABEL))
