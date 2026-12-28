@@ -458,7 +458,7 @@ maintain_channel_stats(const char *channel, const char *input)
 	STRING			input_copy;
 	STRING			nicks[15]      = { nullptr };
 	auto			state	       = const_cast<STRING>("");
-	constexpr size_t	ar_sz	       = ARRAY_SIZE(nicks);
+	constexpr size_t	AR_SZ	       = ARRAY_SIZE(nicks);
 	plus_minus_state_t	pm_state       = STATE_NEITHER_PM;
 	size_t			ar_i	       = 0;
 	size_t			nicks_assigned = 0;
@@ -475,7 +475,7 @@ maintain_channel_stats(const char *channel, const char *input)
 		const char	*token;
 
 		if ((token = strtok_r(nullptr, " ", &state)) != nullptr &&
-		    nicks_assigned < ar_sz)
+		    nicks_assigned < AR_SZ)
 			nicks[nicks_assigned] = sw_strdup(token);
 		else
 			break;
@@ -531,7 +531,7 @@ maintain_channel_stats(const char *channel, const char *input)
 	/*
 	 * Destroy the array...
 	 */
-	for (char **ar_p = &nicks[0]; ar_p < &nicks[ar_sz]; ar_p++) {
+	for (char **ar_p = &nicks[0]; ar_p < &nicks[AR_SZ]; ar_p++) {
 		free(*ar_p);
 		*ar_p = nullptr;
 	}
@@ -830,10 +830,10 @@ is_valid_server(const char *str)
 				"abcdefghijklmnopqrstuvwxyz."
 				"0123456789-"
 				"ABCDEFGHIJKLMNOPQRSTUVWXYZ*";
-	constexpr size_t	maxlen = 255;
+	constexpr size_t	MAXLEN = 255;
 
 	if (str == nullptr || strings_match(str, "") ||
-	    xstrnlen(str, maxlen + 1) > maxlen)
+	    xstrnlen(str, MAXLEN + 1) > MAXLEN)
 		return false;
 
 	for (const char *cp = &str[0]; *cp != '\0'; cp++) {
