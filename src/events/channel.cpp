@@ -458,10 +458,10 @@ maintain_channel_stats(const char *channel, const char *input)
 	STRING			input_copy;
 	STRING			nicks[15]      = { nullptr };
 	auto			state	       = const_cast<STRING>("");
+	constexpr size_t	ar_sz	       = ARRAY_SIZE(nicks);
 	plus_minus_state_t	pm_state       = STATE_NEITHER_PM;
 	size_t			ar_i	       = 0;
 	size_t			nicks_assigned = 0;
-	static const size_t	ar_sz	       = ARRAY_SIZE(nicks);
 
 	input_copy = sw_strdup(input);
 
@@ -826,11 +826,11 @@ static bool
 is_valid_server(const char *str)
 {
 	int			dots = 0;
-	static const char	serv_chars[] =
-				  "abcdefghijklmnopqrstuvwxyz."
-				  "0123456789-"
-				  "ABCDEFGHIJKLMNOPQRSTUVWXYZ*";
-	static const size_t	maxlen = 255;
+	constexpr char		serv_chars[] =
+				"abcdefghijklmnopqrstuvwxyz."
+				"0123456789-"
+				"ABCDEFGHIJKLMNOPQRSTUVWXYZ*";
+	constexpr size_t	maxlen = 255;
 
 	if (str == nullptr || strings_match(str, "") ||
 	    xstrnlen(str, maxlen + 1) > maxlen)
