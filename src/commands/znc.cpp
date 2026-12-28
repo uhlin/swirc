@@ -156,8 +156,8 @@ static void
 send_cmd(CSTRING p_module, CSTRING p_command)
 {
 	char			v_module[80] = { '\0' };
-	static chararray_t	array = "JumpNetwork ";
-	static const size_t	size = sizeof array - 1;
+	constexpr char		array[] = "JumpNetwork ";
+	constexpr size_t	size = (sizeof array - 1);
 
 	if (sw_strcpy(v_module, p_module, sizeof v_module) != 0)
 		throw std::runtime_error("string copying error");
@@ -178,8 +178,8 @@ send_cmd(CSTRING p_module, CSTRING p_command)
 void
 cmd_znc(CSTRING data)
 {
-	STRING			 dcopy = nullptr;
-	static chararray_t	 cmd = "/znc";
+	STRING		dcopy = nullptr;
+	constexpr char	cmd[] = "/znc";
 
 	if (strings_match(data, "")) {
 		printtext_print("err", "%s: missing arguments", cmd);
