@@ -341,9 +341,9 @@ print_help(CSTRING exe)
 static bool
 check_passwd_limits(CSTRING p_passwd, std::string &p_err_reason)
 {
-	const size_t	MINPASS = 1;
-	const size_t	MAXPASS = 120;
-	size_t		len;
+	constexpr size_t	MINPASS = 1;
+	constexpr size_t	MAXPASS = 120;
+	size_t			len;
 
 	if (p_passwd == nullptr || strings_match(p_passwd, "")) {
 		p_err_reason.assign("no password");
