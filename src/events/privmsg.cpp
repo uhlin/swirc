@@ -70,7 +70,7 @@
 /*
  * Notification message max length
  */
-static const size_t NMSG_MAXLEN = 150;
+static constexpr size_t NMSG_MAXLEN = 150;
 
 static bool	shouldHighlightMessage_case1(CSTRING) NONNULL;
 static bool	shouldHighlightMessage_case2(CSTRING) NONNULL;
@@ -158,7 +158,7 @@ static void
 broadcast_window_activity(const IRC_WINDOW *src)
 {
 	PRINTTEXT_CONTEXT	ctx;
-	static const char	cmd_char = '/';
+	constexpr char		cmd_char = '/';
 
 	if (src) {
 		printtext_context_init(&ctx, g_active_window,
