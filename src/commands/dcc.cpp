@@ -84,8 +84,8 @@ namespace fs = std::filesystem;
 #define stat _stat
 #endif
 
-static const uint16_t	DCC_FILE_REQ_SIZE = 130;
-static const uint16_t	DCC_IO_BYTES = 2048;
+static constexpr uint16_t	DCC_FILE_REQ_SIZE = 130;
+static constexpr uint16_t	DCC_IO_BYTES = 2048;
 
 /****************************************************************
 *                                                               *
@@ -215,9 +215,9 @@ read_and_write(SOCKET sock, SSL *ssl, FILE *fp, intmax_t &bytes_rem)
 
 	while (bytes_rem > 0 && ssl != nullptr && !(SSL_get_shutdown(ssl) &
 	    SSL_RECEIVED_SHUTDOWN)) {
-		char			buf[DCC_IO_BYTES] = { '\0' };
-		int			ret;
-		static const int	bufsize = static_cast<int>(sizeof buf);
+		char		buf[DCC_IO_BYTES] = { '\0' };
+		constexpr int	bufsize = static_cast<int>(sizeof buf);
+		int		ret;
 
 		ERR_clear_error();
 
@@ -302,8 +302,8 @@ dcc_get::get_file(void)
 	}
 
 	try {
+		constexpr int		VALUE_HANDSHAKE_OK = 1;
 		int			iout = 0;
-		static const int	VALUE_HANDSHAKE_OK = 1;
 		struct sockaddr_in	sin;
 
 		// XXX
@@ -966,8 +966,8 @@ const int	g_one_gig = 1000000000;
 static constexpr int64_t DCC_FILE_MAX_SIZE =
     (g_one_gig * static_cast<int64_t>(10));
 
-static const std::vector<dcc_get>::size_type	GET_DB_MAX = 100;
-static const std::vector<dcc_send>::size_type	SEND_DB_MAX = 100;
+static constexpr std::vector<dcc_get>::size_type	GET_DB_MAX = 100;
+static constexpr std::vector<dcc_send>::size_type	SEND_DB_MAX = 100;
 
 static stringarray_t dcc_cmds = {
 	"clear ",
@@ -986,8 +986,8 @@ static stringarray_t dcc_cmds = {
 	"send ",
 };
 
-static std::vector<dcc_get>	get_db;
-static std::vector<dcc_send>	send_db;
+static std::vector<dcc_get>	get_db = std::vector<dcc_get>();
+static std::vector<dcc_send>	send_db = std::vector<dcc_send>();
 
 /****************************************************************
 *                                                               *
@@ -2046,11 +2046,11 @@ static void
 send_doit(SSL *ssl, dcc_send *send_obj)
 {
 	while (atomic_load_bool(&tls_server::accepting_new_connections) &&
-	    send_obj->bytes_rem > 0) {
-		char			buf[DCC_IO_BYTES] = { '\0' };
-		int			bytes;
-		size_t			bytes_read;
-		static const int	bufsize = static_cast<int>(sizeof buf);
+	       send_obj->bytes_rem > 0) {
+		char		buf[DCC_IO_BYTES] = { '\0' };
+		constexpr int	bufsize = static_cast<int>(sizeof buf);
+		int		bytes;
+		size_t		bytes_read;
 
 		bytes = ((send_obj->bytes_rem < bufsize)
 			 ? static_cast<int>(send_obj->bytes_rem)
