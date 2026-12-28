@@ -86,7 +86,7 @@ volatile bool	 ftp::loop_send_file = false;
 *                                                               *
 ****************************************************************/
 
-static const int VALUE_HANDSHAKE_OK = 1;
+static constexpr int VALUE_HANDSHAKE_OK = 1;
 
 static stringarray_t ftp_cmds = {
 	"cd ",
@@ -453,12 +453,12 @@ establish_conn(SOCKET &sock, const struct addrinfo *res)
 void
 ftp_ctl_conn::login(void)
 {
-	CSTRING		array[2];
-	const size_t	PASSMAX = 100;
-	immutable_cp_t	host = Config("ftp_host");
-	immutable_cp_t	port = Config("ftp_port");
-	int		n_sent;
-	long int	dummy = 0;
+	CSTRING			array[2];
+	constexpr size_t	PASSMAX = 100;
+	immutable_cp_t		host = Config("ftp_host");
+	immutable_cp_t		port = Config("ftp_port");
+	int			n_sent;
+	long int		dummy = 0;
 
 	array[0] = Config("ftp_user");
 	array[1] = Config("ftp_pass");
@@ -1187,7 +1187,7 @@ print_complete(CSTRING path, double part, double total, bool (&state)[3])
 		state[0] = true;
 	} else {
 #if defined(UNIX)
-		static const struct timespec ts = {
+		static constexpr struct timespec ts = {
 			.tv_sec	 = 0,
 			.tv_nsec = 100,
 		};
@@ -1508,7 +1508,7 @@ ftp_data_conn::send_file(void)
 	while (atomic_load_bool(&ftp::loop_send_file) &&
 	    bytes_rem > 0 &&
 	    total != this->filesz) {
-		static const size_t bufsize = sizeof this->buf;
+		constexpr size_t bufsize = sizeof this->buf;
 
 		bytes = (bytes_rem < bufsize ? bytes_rem : bufsize);
 		if (!isValid(this->fileptr) || this->sock == INVALID_SOCKET)
@@ -1910,9 +1910,9 @@ cmd_ftp(CSTRING data)
 	CSTRING			subcmd;
 	STRING			dcopy;
 	auto			last = const_cast<STRING>("");
+	constexpr size_t	MAXARG = 300;
 	static chararray_t	cmd = "/ftp";
 	static chararray_t	sep = "\n";
-	static const size_t	MAXARG = 300;
 
 	if (strings_match(data, "")) {
 		printtext_print("err", "%s", _("Insufficient arguments"));
