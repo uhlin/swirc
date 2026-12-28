@@ -1,4 +1,4 @@
-/* Copyright (c) 2012-2024 Markus Uhlin <markus@nifty-networks.net>
+/* Copyright (c) 2012-2026 Markus Uhlin <markus@nifty-networks.net>
    All rights reserved.
 
    Permission to use, copy, modify, and distribute this software for any
@@ -30,12 +30,12 @@ const char g_fgets_nullret_err1[70] = "error: fgets() returned null and the "
 const char g_fgets_nullret_err2[70] = "error: fgets() returned null for an "
     "unknown reason";
 
-static const char ArgBegin = '"';
-static const char ArgEnd = '"';
-static const char CommentChar = '#';
+static const char	ArgBegin = '"';
+static const char	ArgEnd = '"';
+static const char	CommentChar = '#';
 
-static const size_t	identifier_maxSize = 50;
-static const size_t	argument_maxSize = 480;
+static constexpr size_t identifier_maxSize = 50;
+static constexpr size_t argument_maxSize = 480;
 
 /**
  * Copy identifier
