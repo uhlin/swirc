@@ -171,7 +171,7 @@ reconn_ctx() noexcept
 	}
 }
 
-static const int RECVBUF_SIZE = 2048;
+static constexpr int RECVBUF_SIZE = 2048;
 
 /****************************************************************
 *                                                               *
@@ -207,7 +207,7 @@ static int
 conn_check()
 {
 	if (g_icb_mode) {
-		const int msglen = 1;
+		constexpr int msglen = 1;
 
 		if (net_send("%cn", msglen) == -1)
 			return -1;
@@ -862,7 +862,7 @@ get_nicknames()
 	CSTRING				token;
 	STRING				aliases;
 	auto				last = const_cast<STRING>("");
-	chararray_t			sep = " ";
+	constexpr char			sep[] = " ";
 	std::string			alt_nick(Config("alt_nick"));
 	std::vector<std::string>	nick_vec;
 
