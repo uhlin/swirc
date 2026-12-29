@@ -485,6 +485,10 @@ case_nickname()
 
 	if (been_case)
 		DUP_OPTION_ERR('n');
+	else if (!is_valid_nickname(g_option_arg)) {
+		err_quit("%s: error: invalid nickname: %s", __func__,
+		    g_option_arg);
+	}
 
 	g_cmdline_opts->nickname = sw_strdup(g_option_arg);
 	been_case = true;
@@ -535,6 +539,10 @@ case_username()
 
 	if (been_case)
 		DUP_OPTION_ERR('u');
+	else if (!is_valid_username(g_option_arg)) {
+		err_quit("%s: error: invalid username: %s", __func__,
+		    g_option_arg);
+	}
 
 	g_cmdline_opts->username = sw_strdup(g_option_arg);
 	been_case = true;
