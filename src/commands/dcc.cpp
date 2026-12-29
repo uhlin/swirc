@@ -558,6 +558,8 @@ dcc_get::request_file(void)
 		ERR_clear_error();
 
 		if ((ret = SSL_write(this->ssl, bufptr, buflen)) > 0) {
+			if (ret > buflen)
+				sw_assert_not_reached();
 			if (BIO_flush(SSL_get_wbio(this->ssl)) != 1)
 				debug("%s: error flushing write bio", __func__);
 			bufptr += ret;
@@ -1938,6 +1940,8 @@ read_request(SSL *ssl, std::string &nick, std::string &filename)
 		ERR_clear_error();
 
 		if ((ret = SSL_read(ssl, bufptr, buflen)) > 0) {
+			if (ret > buflen)
+				sw_assert_not_reached();
 			bufptr += ret;
 			buflen -= ret;
 		} else {
