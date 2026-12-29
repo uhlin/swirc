@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file.
 - **Added** option `ftp_ssl_reuse` (bool). Defaults to yes.
 - **Added** safe `time_t` conversions.
 - **Added** `strtol()` error checking. Multiple occurrences.
+- **Assured** ops to not create out-of-bounds pointers and access beyond
+  arrays for functions.
 - **Changed** the program to:
   - Distinguish between singular and plural for time units as well as
     channels statistics.
