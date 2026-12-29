@@ -546,7 +546,7 @@ dcc_get::request_file(void)
 		return ERR;
 
 	bufptr = addrof(buf[0]);
-	buflen = sizeof buf;
+	buflen = static_cast<int>(sizeof buf);
 
 	while (buflen > 0) {
 		int ret;
@@ -1926,7 +1926,7 @@ read_request(SSL *ssl, std::string &nick, std::string &filename)
 	static const char	 sep[] = "\r\n";
 
 	bufptr = addrof(buf[0]);
-	buflen = sizeof buf;
+	buflen = static_cast<int>(sizeof buf);
 
 	do {
 		int ret;
