@@ -1349,7 +1349,10 @@ ftp_data_conn::get_file(void)
 		}
 
 		if (bytes_received > 0) {
-			if (bytes_received >= static_cast<int>(sizeof this->buf))
+			constexpr int bufsize =
+			    static_cast<int>(sizeof this->buf);
+
+			if (bytes_received >= bufsize)
 				sw_assert_not_reached();
 			if (fwrite(this->buf, 1, bytes_received,
 			    this->fileptr) !=
