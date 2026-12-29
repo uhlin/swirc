@@ -1340,7 +1340,10 @@ ftp_data_conn::get_file(void)
 
 		BZERO(this->buf, sizeof this->buf);
 
-		if (this->ssl) {
+		if (this->ssl) {   // The third arg of _both_ of the
+				   // receive functions below is
+				   // buffer size minus 1, which is
+				   // important!
 			bytes_received = recv_bytes_tls(&recv_ctx, this->buf,
 			    sizeof this->buf - 1, this->ssl);
 		} else {
