@@ -225,6 +225,8 @@ read_and_write(SOCKET sock, SSL *ssl, FILE *fp, intmax_t &bytes_rem)
 			throw std::runtime_error("ssl object invalid");
 		if ((ret = SSL_read(ssl, addrof(buf[0]), (bytes_rem < bufsize ?
 		    static_cast<int>(bytes_rem) : bufsize))) > 0) {
+			if (ret > bufsize)
+				sw_assert_not_reached();
 			if (!isValid(fp) ||
 			    fwrite(addrof(buf[0]), 1, ret, fp) !=
 			    static_cast<size_t>(ret))
