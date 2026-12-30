@@ -52,13 +52,6 @@
 #include "strHand.h"
 #include "terminal.h"
 
-static CSTRING service_hosts[] = {
-	//lint -e786
-	servhost_macro(chanserv_host),
-	servhost_macro(nickserv_host),
-	//lint +e786
-};
-
 static void
 do_work(volatile struct readline_session_context *ctx, const wchar_t *cmd,
     CSTRING s)
@@ -736,6 +729,12 @@ init_mode_for_sasl(volatile struct readline_session_context *ctx)
 static PTEXTBUF
 get_service_hosts(const char *search_var)
 {
+	static CSTRING service_hosts[] = {
+		//lint -e786
+		servhost_macro(chanserv_host),
+		servhost_macro(nickserv_host),
+		//lint +e786
+	};
 	PTEXTBUF	matches = textbuf_new();
 	const size_t	varlen = strlen(search_var);
 
