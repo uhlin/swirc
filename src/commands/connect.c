@@ -184,34 +184,6 @@ static IRC_SERVER test_servers[] = {
 	{ NULL,                    NULL,   NULL },
 };
 
-static stringarray_t connect_cmds = {
-	"afternet",
-	"alphachat",
-	"anonops",
-	"efnet",
-	"freenode",
-	"ircnet",
-	"ircnow",
-	"libera",
-	"oftc",
-	"quakenet",
-	"undernet",
-	"wondernet",
-	"-tls ",
-	"-tls afternet",
-	"-tls alphachat",
-	"-tls anonops",
-	"-tls efnet",
-	"-tls freenode",
-	"-tls ircnet",
-	"-tls ircnow",
-	"-tls libera",
-	"-tls oftc",
-	"-tls quakenet",
-	"-tls undernet",
-	"-tls wondernet",
-};
-
 static bool
 shouldConnectUsingPassword(void)
 {
@@ -441,6 +413,33 @@ assign_nickname(char **cp)
 PTEXTBUF
 get_list_of_matching_connect_cmds(const char *search_var)
 {
+	static stringarray_t connect_cmds = {
+		"afternet",
+		"alphachat",
+		"anonops",
+		"efnet",
+		"freenode",
+		"ircnet",
+		"ircnow",
+		"libera",
+		"oftc",
+		"quakenet",
+		"undernet",
+		"wondernet",
+		"-tls ",
+		"-tls afternet",
+		"-tls alphachat",
+		"-tls anonops",
+		"-tls efnet",
+		"-tls freenode",
+		"-tls ircnet",
+		"-tls ircnow",
+		"-tls libera",
+		"-tls oftc",
+		"-tls quakenet",
+		"-tls undernet",
+		"-tls wondernet",
+	};
 	PTEXTBUF	matches = textbuf_new();
 	const size_t	varlen = strlen(search_var);
 
