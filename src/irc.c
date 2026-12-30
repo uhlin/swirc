@@ -98,33 +98,6 @@ static pthread_mutex_t	nickname_mtx;
 static HANDLE		nickname_mtx;
 #endif
 
-static struct normal_events_tag {
-	CSTRING			normal_event;
-	event_handler_fn	event_handler;
-} normal_events[] = {
-	{ "ACCOUNT",      event_account      },
-	{ "AUTHENTICATE", event_authenticate },
-	{ "AWAY",         event_away         },
-	{ "BATCH",        event_batch        },
-	{ "CAP",          event_cap          },
-	{ "CHGHOST",      event_chghost      },
-	{ "ERROR",        event_error        },
-	{ "INVITE",       event_invite       },
-	{ "JOIN",         event_join         },
-	{ "KICK",         event_kick         },
-	{ "MODE",         event_mode         },
-	{ "NICK",         event_nick         },
-	{ "NOTICE",       event_notice       },
-	{ "PART",         event_part         },
-	{ "PING",         event_ping         },
-	{ "PONG",         event_pong         },
-	{ "PRIVMSG",      event_privmsg      },
-	{ "QUIT",         event_quit         },
-	{ "SQUIT",        event_noop         },
-	{ "TOPIC",        event_topic_chg    },
-	{ "WALLOPS",      event_wallops      },
-};
-
 static struct numeric_events_tag {
 	CSTRING			numeric_event;
 	CSTRING			official_name;
@@ -587,6 +560,33 @@ FreeMsgCompo(struct irc_message_compo *compo)
 static int
 handle_normal_event(struct irc_message_compo *compo)
 {
+	static struct normal_events_tag {
+		CSTRING			normal_event;
+		event_handler_fn	event_handler;
+	} normal_events[] = {
+		{ "ACCOUNT",      event_account      },
+		{ "AUTHENTICATE", event_authenticate },
+		{ "AWAY",         event_away         },
+		{ "BATCH",        event_batch        },
+		{ "CAP",          event_cap          },
+		{ "CHGHOST",      event_chghost      },
+		{ "ERROR",        event_error        },
+		{ "INVITE",       event_invite       },
+		{ "JOIN",         event_join         },
+		{ "KICK",         event_kick         },
+		{ "MODE",         event_mode         },
+		{ "NICK",         event_nick         },
+		{ "NOTICE",       event_notice       },
+		{ "PART",         event_part         },
+		{ "PING",         event_ping         },
+		{ "PONG",         event_pong         },
+		{ "PRIVMSG",      event_privmsg      },
+		{ "QUIT",         event_quit         },
+		{ "SQUIT",        event_noop         },
+		{ "TOPIC",        event_topic_chg    },
+		{ "WALLOPS",      event_wallops      },
+	};
+
 	for (struct normal_events_tag *sp = &normal_events[0];
 	     sp < &normal_events[ARRAY_SIZE(normal_events)]; sp++) {
 		if (strings_match(sp->normal_event, compo->command)) {
