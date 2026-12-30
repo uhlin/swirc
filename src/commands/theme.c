@@ -58,20 +58,6 @@
 #define PATH_MAX 1024
 #endif
 
-static stringarray_t theme_cmds = {
-	"install ",
-	"install bx",
-	"install nano",
-	"install superkod",
-	"install weechat",
-	"list-remote",
-	"set ",
-	"set bx",
-	"set nano",
-	"set superkod",
-	"set weechat",
-};
-
 static THEME_INFO theme_info_array[MAX_NO_THEMES];
 
 static void free_theme_info(PTHEME_INFO) NONNULL;
@@ -520,6 +506,19 @@ cmd_theme(const char *data)
 PTEXTBUF
 get_list_of_matching_theme_cmds(const char *search_var)
 {
+	static stringarray_t theme_cmds = {
+		"install ",
+		"install bx",
+		"install nano",
+		"install superkod",
+		"install weechat",
+		"list-remote",
+		"set ",
+		"set bx",
+		"set nano",
+		"set superkod",
+		"set weechat",
+	};
 	PTEXTBUF	matches = textbuf_new();
 	const size_t	varlen = strlen(search_var);
 
