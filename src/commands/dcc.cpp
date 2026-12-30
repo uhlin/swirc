@@ -973,23 +973,6 @@ static constexpr int64_t DCC_FILE_MAX_SIZE =
 static constexpr std::vector<dcc_get>::size_type	GET_DB_MAX = 100;
 static constexpr std::vector<dcc_send>::size_type	SEND_DB_MAX = 100;
 
-static stringarray_t dcc_cmds = {
-	"clear ",
-	"clear get",
-	"clear send",
-	"clear completed",
-	"clear all",
-	"get ",
-	"list ",
-	"list get",
-	"list send",
-	"list all",
-	"ls ",
-	"ls up",
-	"ls down",
-	"send ",
-};
-
 static std::vector<dcc_get>	get_db = std::vector<dcc_get>();
 static std::vector<dcc_send>	send_db = std::vector<dcc_send>();
 
@@ -1511,6 +1494,22 @@ list_dir(const char *dir)
 PTEXTBUF
 get_list_of_matching_dcc_cmds(const char *search_var)
 {
+	static stringarray_t dcc_cmds = {
+		"clear ",
+		"clear get",
+		"clear send",
+		"clear completed",
+		"clear all",
+		"get ",
+		"list ",
+		"list get",
+		"list send",
+		"list all",
+		"ls ",
+		"ls up",
+		"ls down",
+		"send ",
+	};
 	PTEXTBUF	matches = textbuf_new();
 	const size_t	varlen = strlen(search_var);
 
