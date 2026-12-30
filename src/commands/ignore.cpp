@@ -67,8 +67,8 @@ ignore::ignore(const char *_str)
 	this->regex.assign(_str, std::regex::basic);
 }
 
-static const size_t		REGEX_MAXLEN = 60;
-static std::vector<ignore>	ignore_list;
+static constexpr size_t		REGEX_MAXLEN = 60;
+static std::vector<ignore>	ignore_list = std::vector<ignore>();
 
 static void
 print_ignore_list()
