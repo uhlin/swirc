@@ -569,6 +569,8 @@ is_terminated(CSTRING buf, const size_t size)
 {
 	size_t last;
 
+	if (buf == nullptr || strings_match(buf, "")) // XXX
+		return false;
 	if ((last = strlen(buf) - 1) >= size)
 		err_exit(EOVERFLOW, "%s", __func__);
 
