@@ -2329,7 +2329,8 @@ send_bytes_tls(SOCKET p_sock, SSL *p_ssl, CSTRING p_buf, const int p_len)
 	if (p_ssl == nullptr ||
 	    conn_is_closed(p_ssl) ||
 	    p_sock == INVALID_SOCKET ||
-	    strlen(p_buf) > INT_MAX)
+	    p_buf == nullptr ||
+	    p_len <= 0)
 		return -1;
 
 	bufptr = p_buf;
