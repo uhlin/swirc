@@ -120,16 +120,6 @@ const char g_sym_logwin = '=';
 *                                                               *
 ****************************************************************/
 
-static stringarray_t log_cmds = {
-	"clear",
-	"ls ",
-	"ls dir",
-	"ls scanned",
-	"rm ",
-	"scandir",
-	"view ",
-};
-
 static std::vector<irc_logfile> log_vec = std::vector<irc_logfile>();
 
 /****************************************************************
@@ -509,6 +499,15 @@ cmd_log(CSTRING p_data)
 PTEXTBUF
 get_list_of_matching_log_cmds(CSTRING search_var)
 {
+	static stringarray_t log_cmds = {
+		"clear",
+		"ls ",
+		"ls dir",
+		"ls scanned",
+		"rm ",
+		"scandir",
+		"view ",
+	};
 	PTEXTBUF	matches = textbuf_new();
 	const size_t	varlen = strlen(search_var);
 
