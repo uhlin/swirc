@@ -35,6 +35,7 @@ All notable changes to this project will be documented in this file.
 - On window activity, added a description how to change to that
   window, i.e. with /no#.
 - **Reduced** code duplication.
+- **Reduced** the scope of variables.
 - **Replaced** certain code which used array indexing with pointer ops.
 - **Replaced** preprocessor defines with regular variables.
 - **Updated** the preprogrammed IRC servers.
