@@ -88,23 +88,6 @@ volatile bool	 ftp::loop_send_file = false;
 
 static constexpr int VALUE_HANDSHAKE_OK = 1;
 
-static stringarray_t ftp_cmds = {
-	"cd ",
-	"del ",
-	"exit",
-	"get ",
-	"login",
-	"ls ",
-	"ls dir",
-	"ls up",
-	"ls down",
-	"mkdir ",
-	"pwd",
-	"rmdir ",
-	"send ",
-	"system",
-};
-
 /****************************************************************
 *                                                               *
 *  ---------------------    Functions    ---------------------  *
@@ -2010,6 +1993,22 @@ ftp_deinit(void)
 PTEXTBUF
 get_list_of_matching_ftp_cmds(CSTRING search_var)
 {
+	static stringarray_t ftp_cmds = {
+		"cd ",
+		"del ",
+		"exit",
+		"get ",
+		"login",
+		"ls ",
+		"ls dir",
+		"ls up",
+		"ls down",
+		"mkdir ",
+		"pwd",
+		"rmdir ",
+		"send ",
+		"system",
+	};
 	PTEXTBUF	matches = textbuf_new();
 	const size_t	varlen = strlen(search_var);
 
