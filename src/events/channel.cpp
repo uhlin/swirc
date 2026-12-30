@@ -60,7 +60,7 @@ struct quit_context {
 	CSTRING		nick, user, host;
 };
 
-static CSTRING	BitlBeeChan = "&bitlbee";
+static constexpr char BitlBeeChan[] = "&bitlbee";
 
 static void	auto_op(CSTRING, CSTRING) NONNULL;
 static void	handle_quit(PIRC_WINDOW, PPRINTTEXT_CONTEXT,
