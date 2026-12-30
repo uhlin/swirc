@@ -130,7 +130,7 @@ static stringarray_t log_cmds = {
 	"view ",
 };
 
-static std::vector<irc_logfile> log_vec;
+static std::vector<irc_logfile> log_vec = std::vector<irc_logfile>();
 
 /****************************************************************
 *                                                               *

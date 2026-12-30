@@ -154,7 +154,7 @@ static const uint32_t		MAXCHANNELS = 300;
 static const uint32_t		MAXMESSAGE = 550;
 
 static const uint32_t		MAXANNOUNCEMENTS = 30;
-static std::vector<announce>	announcements;
+static std::vector<announce>	announcements = std::vector<announce>();
 
 static bool
 subcmd_ok(CSTRING subcmd)
