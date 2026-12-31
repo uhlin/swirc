@@ -75,8 +75,8 @@ const char g_sasl_pass_allowed_chars[100] =
     "!#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"
     "abcdefghijklmnopqrstuvwxyz{|}~";
 
-static const size_t	password_min = 8;
-static const size_t	password_max = 200;
+static constexpr size_t password_min = 8;
+static constexpr size_t password_max = 200;
 
 /*lint -sem(get_filepath, r_null) */
 static char *
@@ -458,7 +458,7 @@ set_state(char *state)
 static void
 set_x509(const char *filename)
 {
-	static const char err_prefix[] = "fingerprint: ";
+	constexpr char err_prefix[] = "fingerprint: ";
 
 	if (!modify_setting("sasl_x509", filename)) {
 		output_message(true, "set x509 failed");
