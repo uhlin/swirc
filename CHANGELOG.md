@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 - **Added** option `ftp_cipher_suite` (string).
 - **Added** option `ftp_secure` (bool).
 - **Added** option `ftp_ssl_reuse` (bool). Defaults to yes.
+- **Added** port number checks.
 - **Added** safe `time_t` conversions.
 - **Added** `strtol()` error checking. Multiple occurrences.
 - **Assured** ops to not create out-of-bounds pointers and access beyond
