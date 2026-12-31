@@ -524,6 +524,10 @@ case_rl_name()
 
 	if (been_case)
 		DUP_OPTION_ERR('r');
+	else if (!is_valid_real_name(g_option_arg)) {
+		err_quit("%s: error: invalid real name: %s", __func__,
+		    g_option_arg);
+	}
 
 	g_cmdline_opts->rl_name = sw_strdup(g_option_arg);
 	been_case = true;
