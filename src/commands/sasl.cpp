@@ -75,8 +75,8 @@ const char g_sasl_pass_allowed_chars[100] =
     "!#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"
     "abcdefghijklmnopqrstuvwxyz{|}~";
 
-static constexpr size_t password_min = 8;
-static constexpr size_t password_max = 200;
+static constexpr size_t PASSWORD_MIN = 8;
+static constexpr size_t PASSWORD_MAX = 200;
 
 /*lint -sem(get_filepath, r_null) */
 static char *
@@ -356,10 +356,10 @@ passwd_ok_check(const char *str, std::string &err_reason)
 		}
 	}
 
-	if (strlen(str) < password_min) {
+	if (strlen(str) < PASSWORD_MIN) {
 		err_reason.assign("is too short");
 		return false;
-	} else if (strlen(str) > password_max) {
+	} else if (strlen(str) > PASSWORD_MAX) {
 		err_reason.assign("is too long");
 		return false;
 	}
