@@ -75,9 +75,6 @@ const char g_sasl_pass_allowed_chars[100] =
     "!#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"
     "abcdefghijklmnopqrstuvwxyz{|}~";
 
-static constexpr size_t PASSWORD_MIN = 8;
-static constexpr size_t PASSWORD_MAX = 200;
-
 /*lint -sem(get_filepath, r_null) */
 static char *
 get_filepath(const bool is_public)
@@ -341,6 +338,9 @@ set_password(const char *password)
 static bool
 passwd_ok_check(const char *str, std::string &err_reason)
 {
+	constexpr size_t	PASSWORD_MIN = 8;
+	constexpr size_t	PASSWORD_MAX = 200;
+
 	if (str == nullptr) {
 		err_reason.assign("is null");
 		return false;
