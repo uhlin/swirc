@@ -1,5 +1,5 @@
 /* messagetags.c
-   Copyright (C) 2024-2025 Markus Uhlin. All rights reserved.
+   Copyright (C) 2024-2026 Markus Uhlin. All rights reserved.
 
    Redistribution and use in source and binary forms, with or without
    modification, are permitted provided that the following conditions are met:
@@ -41,15 +41,6 @@
 #include "strHand.h"
 #include "strdup_printf.h"
 
-static struct tag_list_ {
-	CSTRING		name;
-	const size_t	len;
-} tag_list[] = {
-	{ "account=", 8 },
-	{ "batch=", 6 },
-	{ "time=", 5 },
-};
-
 static void
 set_var(CSTRING name, CSTRING value, struct messagetags *tags)
 {
@@ -66,6 +57,14 @@ set_var(CSTRING name, CSTRING value, struct messagetags *tags)
 struct messagetags *
 msgtags_get(CSTRING str)
 {
+	static struct tag_list_ {
+		CSTRING		name;
+		const size_t	len;
+	} tag_list[] = {
+		{ "account=", 8 },
+		{ "batch=", 6 },
+		{ "time=", 5 },
+	};
 	struct messagetags *tags = xcalloc(sizeof *tags, 1);
 
 	tags->account =
