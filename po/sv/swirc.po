@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: swirc 3.5.9\n"
 "Report-Msgid-Bugs-To: https://github.com/uhlin/swirc/issues\n"
-"POT-Creation-Date: 2026-12-27 12:54+0100\n"
+"POT-Creation-Date: 2026-12-31 12:31+0100\n"
 "PO-Revision-Date: 2026-12-26 23:41+0100\n"
 "Last-Translator: Markus Uhlin <markus@nifty-networks.net>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -17,59 +17,59 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../src/commands/colormap.cpp:153 ../src/commands/dcc.cpp:1227
-#: ../src/commands/dcc.cpp:1270 ../src/statusbar.cpp:213
+#: ../src/commands/colormap.cpp:153 ../src/commands/dcc.cpp:1214
+#: ../src/commands/dcc.cpp:1257 ../src/statusbar.cpp:213
 msgid "Yes"
 msgstr "Ja"
 
-#: ../src/commands/colormap.cpp:154 ../src/commands/dcc.cpp:1227
-#: ../src/commands/dcc.cpp:1270 ../src/statusbar.cpp:214
+#: ../src/commands/colormap.cpp:154 ../src/commands/dcc.cpp:1214
+#: ../src/commands/dcc.cpp:1257 ../src/statusbar.cpp:214
 msgid "No"
 msgstr "Nej"
 
-#: ../src/commands/connect.c:221
+#: ../src/commands/connect.c:193
 msgid "Connect using password? [Y/n]: "
 msgstr "Ansluta med lösenord? [Y/n]: "
 
-#: ../src/commands/connect.c:229 ../src/commands/connect.c:291
-#: ../src/commands/connect.c:339 ../src/nestHome.c:202
+#: ../src/commands/connect.c:201 ../src/commands/connect.c:263
+#: ../src/commands/connect.c:311 ../src/nestHome.c:202
 msgid "input too big"
 msgstr "input för stor"
 
-#: ../src/commands/connect.c:259
+#: ../src/commands/connect.c:231
 #, c-format
 msgid "%s: string copy error"
 msgstr "%s: strängkopieringsfel"
 
-#: ../src/commands/connect.c:275
+#: ../src/commands/connect.c:247
 msgid "Server password (will not echo): "
 msgstr "Serverlösenord (kommer inte att eka): "
 
-#: ../src/commands/connect.c:329
+#: ../src/commands/connect.c:301
 #, c-format
 msgid "Your choice (0-%d): "
 msgstr "Ditt val (0-%d): "
 
-#: ../src/commands/connect.c:533
+#: ../src/commands/connect.c:532
 #, c-format
 msgid "Next reconnect attempt in %ld seconds..."
 msgstr "Nästa återanslutningsförsök om %ld sekunder..."
 
-#: ../src/commands/connect.c:545
+#: ../src/commands/connect.c:544
 msgid "Reconnection aborted!"
 msgstr "Återanslutningen avbröts!"
 
-#: ../src/commands/connect.c:585
+#: ../src/commands/connect.c:584
 msgid "Cannot initiate use of the Winsock DLL"
 msgstr "Kan inte initiera användning av Winsock DLL"
 
-#: ../src/commands/connect.c:589
+#: ../src/commands/connect.c:588
 msgid "Use of the Winsock DLL granted"
 msgstr "Användning av Winsock DLL beviljad"
 
-#: ../src/commands/ctcp.c:77 ../src/commands/ftp.cpp:1613
-#: ../src/commands/ftp.cpp:1715 ../src/commands/ftp.cpp:1776
-#: ../src/commands/ftp.cpp:1815 ../src/commands/ftp.cpp:1908
+#: ../src/commands/ctcp.c:77 ../src/commands/ftp.cpp:1625
+#: ../src/commands/ftp.cpp:1727 ../src/commands/ftp.cpp:1788
+#: ../src/commands/ftp.cpp:1827 ../src/commands/ftp.cpp:1920
 msgid "Insufficient arguments"
 msgstr "Otillräckliga argument"
 
@@ -92,281 +92,281 @@ msgstr "%s: förbjudna kanalnamnstecken"
 msgid "Invalid CTCP query"
 msgstr "Ogiltig CTCP fråga"
 
-#: ../src/commands/dcc.cpp:231
+#: ../src/commands/dcc.cpp:233
 msgid "Write error"
 msgstr "Skrivfel"
 
-#: ../src/commands/dcc.cpp:358
+#: ../src/commands/dcc.cpp:360
 #, c-format
 msgid "%s: wrote: %s"
 msgstr "%s: skrev: %s"
 
-#: ../src/commands/dcc.cpp:361
+#: ../src/commands/dcc.cpp:363
 #, c-format
 msgid "%s: did not complete: %s"
 msgstr "%s: slutfördes inte: %s"
 
-#: ../src/commands/dcc.cpp:1234
+#: ../src/commands/dcc.cpp:1221
 #, c-format
 msgid "%sStarted%s: %s"
 msgstr "%sBörjade%s: %s"
 
-#: ../src/commands/dcc.cpp:1236
+#: ../src/commands/dcc.cpp:1223
 #, c-format
 msgid "%sStopped%s: %s"
 msgstr "%sSlutade%s: %s"
 
-#: ../src/commands/dcc.cpp:1611
+#: ../src/commands/dcc.cpp:1614
 #, c-format
 msgid "sending '%s' to %s (%.1f%c)..."
 msgstr "skickar '%s' till %s (%.1f%c)..."
 
-#: ../src/commands/dcc.cpp:1702
+#: ../src/commands/dcc.cpp:1705
 msgid "Missing certs. Not starting the DCC server. Please create them."
 msgstr "Saknar certifikat. Startar inte DCC servern. Vänligen skapa dem."
 
-#: ../src/commands/dcc.cpp:1808
+#: ../src/commands/dcc.cpp:1811
 #, c-format
 msgid "%s: added: '%s' (%.1f%c)"
 msgstr "%s: lade till: '%s' (%.1f%c)"
 
-#: ../src/commands/dcc.cpp:1810
+#: ../src/commands/dcc.cpp:1813
 #, c-format
 msgid "%s: from: %s <%s@%s>"
 msgstr "%s: från: %s <%s@%s>"
 
-#: ../src/commands/dcc.cpp:1812
+#: ../src/commands/dcc.cpp:1815
 msgid "To get the file, type:"
 msgstr "För att hämta filen, skriv:"
 
-#: ../src/commands/dcc.cpp:2063 ../src/commands/ftp.cpp:1510
+#: ../src/commands/dcc.cpp:2068 ../src/commands/ftp.cpp:1522
 #, c-format
 msgid "%s: file read error"
 msgstr "%s: filläsfel"
 
-#: ../src/commands/dcc.cpp:2068
+#: ../src/commands/dcc.cpp:2073
 #, c-format
 msgid "%s: tls write error"
 msgstr "%s: tls skrivfel"
 
-#: ../src/commands/dcc.cpp:2085
+#: ../src/commands/dcc.cpp:2090
 #, c-format
 msgid "started: %s"
 msgstr "började: %s"
 
-#: ../src/commands/dcc.cpp:2086
+#: ../src/commands/dcc.cpp:2091
 #, c-format
 msgid "stopped: %s"
 msgstr "slutade: %s"
 
-#: ../src/commands/dcc.cpp:2103
+#: ../src/commands/dcc.cpp:2108
 msgid "read request error"
 msgstr "läsförfrågan fel"
 
-#: ../src/commands/dcc.cpp:2110
+#: ../src/commands/dcc.cpp:2115
 msgid "unable to find the send object"
 msgstr "kan inte hitta sändningsobjektet"
 
-#: ../src/commands/dcc.cpp:2118
+#: ../src/commands/dcc.cpp:2123
 msgid "already sent file"
 msgstr "redan skickad fil"
 
-#: ../src/commands/dcc.cpp:2121
+#: ../src/commands/dcc.cpp:2126
 msgid "the send object is in a locked state"
 msgstr "sändningsobjektet är i låst tillstånd"
 
-#: ../src/commands/dcc.cpp:2126
+#: ../src/commands/dcc.cpp:2131
 msgid "file open error"
 msgstr "filöppningsfel"
 
-#: ../src/commands/dcc.cpp:2145
+#: ../src/commands/dcc.cpp:2150
 #, c-format
 msgid "%s: successfully sent file: %s"
 msgstr "%s: skickad fil: %s"
 
-#: ../src/commands/dcc.cpp:2149
+#: ../src/commands/dcc.cpp:2154
 #, c-format
 msgid "%s: file transfer incomplete: %s"
 msgstr "%s: filöverföringen ofullständig: %s"
 
-#: ../src/commands/ftp.cpp:467
+#: ../src/commands/ftp.cpp:457
 msgid "Invalid username"
 msgstr "Ogiltigt användarnamn"
 
-#: ../src/commands/ftp.cpp:469
+#: ../src/commands/ftp.cpp:459
 msgid "Too long password"
 msgstr "För långt lösenord"
 
-#: ../src/commands/ftp.cpp:471
+#: ../src/commands/ftp.cpp:461
 msgid "Invalid hostname"
 msgstr "Ogiltigt värdnamn"
 
-#: ../src/commands/ftp.cpp:473
+#: ../src/commands/ftp.cpp:463
 msgid "Invalid port number"
 msgstr "Ogiltigt portnummer"
 
-#: ../src/commands/ftp.cpp:476 ../src/network.cpp:371
+#: ../src/commands/ftp.cpp:466 ../src/network.cpp:371
 msgid "Unable to get a list of IP addresses"
 msgstr "Det gick inte att få en lista över IP adresser"
 
-#: ../src/commands/ftp.cpp:479 ../src/commands/ftp.cpp:1128
+#: ../src/commands/ftp.cpp:469 ../src/commands/ftp.cpp:1120
 #: ../src/network.cpp:192
 msgid "Failed to establish a connection"
 msgstr "Det gick inte att upprätta en anslutning"
 
-#: ../src/commands/ftp.cpp:493 ../src/commands/ftp.cpp:537
-#: ../src/commands/ftp.cpp:1628 ../src/commands/ftp.cpp:2172
+#: ../src/commands/ftp.cpp:483 ../src/commands/ftp.cpp:527
+#: ../src/commands/ftp.cpp:1640 ../src/commands/ftp.cpp:2200
 msgid "Cannot send"
 msgstr "Kan inte skicka"
 
-#: ../src/commands/ftp.cpp:1116
+#: ../src/commands/ftp.cpp:1108
 msgid "Failed to create an endpoint for communication"
 msgstr "Det gick inte att skapa en slutpunkt för kommunikation"
 
-#: ../src/commands/ftp.cpp:1518
+#: ../src/commands/ftp.cpp:1530
 #, c-format
 msgid "%s: bytes sent mismatch bytes read"
 msgstr "%s: bytes skickade matchade inte bytes lästa"
 
-#: ../src/commands/ftp.cpp:1616 ../src/commands/ftp.cpp:2159
+#: ../src/commands/ftp.cpp:1628 ../src/commands/ftp.cpp:2187
 msgid "No control connection"
 msgstr "Ingen kontrollanslutning"
 
-#: ../src/commands/ftp.cpp:1619 ../src/commands/ftp.cpp:1645
-#: ../src/commands/ftp.cpp:2167
+#: ../src/commands/ftp.cpp:1631 ../src/commands/ftp.cpp:1657
+#: ../src/commands/ftp.cpp:2195
 msgid "Invalid network socket"
 msgstr "Ogiltig nätverkssocket"
 
-#: ../src/commands/ftp.cpp:1718 ../src/commands/ftp.cpp:1818
+#: ../src/commands/ftp.cpp:1730 ../src/commands/ftp.cpp:1830
 msgid "Blank file path"
 msgstr "Tom filsökväg"
 
-#: ../src/commands/ftp.cpp:2163
+#: ../src/commands/ftp.cpp:2191
 msgid "Already in passive mode"
 msgstr "Redan i passivt läge"
 
-#: ../src/commands/ftp.cpp:2187
+#: ../src/commands/ftp.cpp:2215
 msgid "Failed to enter passive mode"
 msgstr "Det gick inte att gå in i passivt läge"
 
-#: ../src/commands/log.cpp:207
+#: ../src/commands/log.cpp:197
 #, c-format
 msgid "%s: empty path"
 msgstr "%s: tom sökväg"
 
-#: ../src/commands/log.cpp:210
+#: ../src/commands/log.cpp:200
 #, c-format
 msgid "%s: error removing: %s"
 msgstr "%s: fel vid borttagning av: %s"
 
-#: ../src/commands/log.cpp:214
+#: ../src/commands/log.cpp:204
 #, c-format
 msgid "removed %s"
 msgstr "tog bort %s"
 
-#: ../src/commands/log.cpp:223
+#: ../src/commands/log.cpp:213
 msgid "nothing scanned"
 msgstr "inget skannat"
 
-#: ../src/commands/log.cpp:248 ../src/commands/log.cpp:265
-#: ../src/commands/log.cpp:372
+#: ../src/commands/log.cpp:238 ../src/commands/log.cpp:255
+#: ../src/commands/log.cpp:362
 msgid "too few arguments"
 msgstr "för få argument"
 
-#: ../src/commands/log.cpp:254
+#: ../src/commands/log.cpp:244
 #, c-format
 msgid "unrecognized argument: %s (must be 'dir' or 'scanned')"
 msgstr "okänt argument: %s (måste vara 'dir' eller 'scanned')"
 
-#: ../src/commands/log.cpp:268 ../src/commands/log.cpp:375
+#: ../src/commands/log.cpp:258 ../src/commands/log.cpp:365
 msgid "argument not a number"
 msgstr "argument inte ett tal"
 
-#: ../src/commands/log.cpp:271 ../src/commands/log.cpp:378
+#: ../src/commands/log.cpp:261 ../src/commands/log.cpp:368
 msgid "vector empty"
 msgstr "vektor tom"
 
-#: ../src/commands/log.cpp:274 ../src/commands/log.cpp:381
+#: ../src/commands/log.cpp:264 ../src/commands/log.cpp:371
 msgid "bad number"
 msgstr "dåligt nummer"
 
-#: ../src/commands/log.cpp:277 ../src/commands/log.cpp:384
+#: ../src/commands/log.cpp:267 ../src/commands/log.cpp:374
 msgid "too high number"
 msgstr "för högt tal"
 
-#: ../src/commands/log.cpp:351
+#: ../src/commands/log.cpp:341
 msgid "No files found"
 msgstr "Inga filer hittades"
 
-#: ../src/commands/log.cpp:391
+#: ../src/commands/log.cpp:381
 msgid "the file is too large"
 msgstr "filen är för stor"
 
-#: ../src/commands/log.cpp:394
+#: ../src/commands/log.cpp:384
 msgid "bad filename"
 msgstr "dåligt filnamn"
 
-#: ../src/commands/log.cpp:403
+#: ../src/commands/log.cpp:393
 msgid "error opening file"
 msgstr "fel vid öppning av fil"
 
-#: ../src/commands/log.cpp:413
+#: ../src/commands/log.cpp:403
 msgid "error creating window"
 msgstr "fel vid skapande av fönster"
 
-#: ../src/commands/log.cpp:436
+#: ../src/commands/log.cpp:426
 #, c-format
 msgid "wrote %s"
 msgstr "skrev %s"
 
-#: ../src/commands/log.cpp:438
+#: ../src/commands/log.cpp:428
 #, c-format
 msgid "write incomplete (%s)"
 msgstr "skrivning ofullständig (%s)"
 
-#: ../src/commands/log.cpp:468 ../src/commands/log.cpp:475
+#: ../src/commands/log.cpp:458 ../src/commands/log.cpp:465
 #: ../src/commands/userhost.cpp:89
 #, c-format
 msgid "%s: too few arguments"
 msgstr "%s: för få argument"
 
-#: ../src/commands/log.cpp:483
+#: ../src/commands/log.cpp:473
 #, c-format
 msgid "%s: too many arguments"
 msgstr "%s: för många argument"
 
-#: ../src/commands/log.cpp:499
+#: ../src/commands/log.cpp:489
 #, c-format
 msgid "%s: invalid subcommand: %s"
 msgstr "%s: ogiltigt delkommando: %s"
 
-#: ../src/commands/log.cpp:503
+#: ../src/commands/log.cpp:493
 #, c-format
 msgid "%s: exception: %s"
 msgstr "%s: undantag: %s"
 
-#: ../src/commands/theme.c:318
+#: ../src/commands/theme.c:304
 #, c-format
 msgid "failed to remove: %s"
 msgstr "misslyckades med att ta bort: %s"
 
-#: ../src/commands/theme.c:338
+#: ../src/commands/theme.c:324
 msgid "no such theme in the database"
 msgstr "inget sådant tema i databasen"
 
-#: ../src/commands/theme.c:358
+#: ../src/commands/theme.c:344
 msgid "theme installed (use 'set' to activate it)"
 msgstr "tema installerat (använd 'set' för att aktivera det)"
 
-#: ../src/commands/theme.c:361
+#: ../src/commands/theme.c:347
 msgid "failed to install the theme :-("
 msgstr "misslyckades med att installera temat :-("
 
-#: ../src/commands/theme.c:409
+#: ../src/commands/theme.c:395
 msgid "non-existent"
 msgstr "obefintlig"
 
-#: ../src/commands/theme.c:422
+#: ../src/commands/theme.c:408
 msgid "theme activated"
 msgstr "tema aktiverat"
 
@@ -1844,12 +1844,12 @@ msgstr "Skriv F1 för tangenter"
 msgid "Error log size %s%.1f KB%s"
 msgstr "Storlek på fellogg %s%.1f KB%s"
 
-#: ../src/irc.c:334
+#: ../src/irc.c:307
 #, c-format
 msgid "%s: no nickname"
 msgstr "%s: inget smeknamn"
 
-#: ../src/irc.c:453
+#: ../src/irc.c:426
 #, c-format
 msgid "%s: unsupported extension"
 msgstr "%s: tillägg som inte stöds"
@@ -1996,25 +1996,25 @@ msgstr "Användning: %s [FLAGGA] ...\n"
 msgid "forbidden channel name characters"
 msgstr "förbjudna kanalnamnstecken"
 
-#: ../src/main.cpp:629
+#: ../src/main.cpp:637
 #, c-format
 msgid "%s: -%c: unrecognized option"
 msgstr "%s: -%c: okänt alternativ"
 
-#: ../src/main.cpp:634
+#: ../src/main.cpp:642
 #, c-format
 msgid "%s: -%c: option argument missing"
 msgstr "%s: -%c: alternativargument saknas"
 
-#: ../src/main.cpp:848
+#: ../src/main.cpp:856
 msgid "fatal: failed to initialize signal handling"
 msgstr "fatal: misslyckades med att initiera signalhantering"
 
-#: ../src/main.cpp:870
+#: ../src/main.cpp:878
 msgid "fatal: running the program with root privileges is forbidden"
 msgstr "fatal: att köra programmet med root privilegier är förbjudet"
 
-#: ../src/main.cpp:891
+#: ../src/main.cpp:899
 msgid "Initialization of the Curses library not possible"
 msgstr "Initiering av Curses biblioteket är inte möjlig"
 
