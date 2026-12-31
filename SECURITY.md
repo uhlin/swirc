@@ -4,6 +4,7 @@
 
 | Version | Supported          |
 | ------- | ------------------ |
+| 3.6.0   | :heavy_check_mark: |
 | 3.5.9   | :heavy_check_mark: |
 | < 3.5.9 | :x:                |
 
