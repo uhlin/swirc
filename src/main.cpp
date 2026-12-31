@@ -419,10 +419,13 @@ case_connect()
 	if ((token[1] = strtok_r(nullptr, ":", &last)) == nullptr)
 		g_cmdline_opts->port = sw_strdup("6667");
 	else {
-		if (!is_numeric(token[1])) {
-			err_quit("%s: error: the port isn't a number: %s",
-			    __func__, token[1]);
+		REASON errout;
+
+		if (!is_valid_portnum(token[1], &errout)) {
+			err_quit("%s: error: invalid port number: %s: %s",
+			    __func__, token[1], &errout.buf[0]);
 		}
+
 		g_cmdline_opts->port = sw_strdup(token[1]);
 	}
 
