@@ -225,6 +225,9 @@ is_valid_portnum(const char *portstr, PREASON errout)
 	const long int	 MAXPORT = 65535;
 	long int	 portnum = 0;
 
+	if (errout == NULL)
+		err_exit(EINVAL, "%s", __func__);
+
 	if (portstr == NULL || strcmp(portstr, "") == 0) {
 		(void) snprintf(errout->buf, sizeof errout->buf,
 		    "%s", "null or empty port string");
