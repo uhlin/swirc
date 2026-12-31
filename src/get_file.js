@@ -49,6 +49,6 @@ get_file("https://www.nifty-networks.net/swirc/curl-8.23.0.cab", "curl-8.23.0.ca
 get_file("https://www.nifty-networks.net/swirc/gnu-bundle-202205.cab", "gnu-bundle-202205.cab");
 get_file("https://www.nifty-networks.net/swirc/hunspell-1.7.6.cab", "hunspell-1.7.6.cab");
 get_file("https://www.nifty-networks.net/swirc/hunspell-en-us.cab", "hunspell-en-us.cab");
-get_file("https://www.nifty-networks.net/swirc/libressl-4.4.0.cab", "libressl-4.4.0.cab");
+get_file("https://www.nifty-networks.net/swirc/libressl-4.4.1.cab", "libressl-4.4.1.cab");
 get_file("https://www.nifty-networks.net/swirc/pdcurses-3.9-utf8-colors.cab", "pdcurses-3.9.cab");
 get_file("https://www.nifty-networks.net/swirc/swirc-locales-20261231.cab", "swirc-locales-20261231.cab");
