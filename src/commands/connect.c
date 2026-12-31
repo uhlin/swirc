@@ -682,6 +682,7 @@ choose_server(const char *server, const char *port)
 void
 cmd_connect(const char *data)
 {
+	REASON		 errout;
 	char		*dcopy = sw_strdup(data);
 	char		*state = "";
 	const char	*server, *port;
@@ -738,8 +739,9 @@ cmd_connect(const char *data)
 	} else if (!is_valid_hostname(server)) {
 		print_and_free("/connect: bogus server name", dcopy);
 		return;
-	} else if (!is_numeric(port)) {
-		print_and_free("/connect: bogus port number", dcopy);
+	} else if (!is_valid_portnum(port, &errout)) {
+		printf_and_free(dcopy, "/connect: bogus port number: %s",
+		    errout.buf);
 		return;
 	} else {
 		choose_server(server, port);
