@@ -4,7 +4,7 @@ Upstream-Contact: Markus Uhlin <markus@nifty-networks.net>
 Source: https://github.com/uhlin/swirc
 
 Files: *
-Copyright: 2012-2026 Markus Uhlin <markus@nifty-networks.net>
+Copyright: 2012-2027 Markus Uhlin <markus@nifty-networks.net>
 License: BSD-3-clause
  Redistribution and use in source and binary forms, with or without
  modification, are permitted provided that the following conditions are
@@ -83,15 +83,15 @@ Copyright: 2020 Markus Uhlin
 License: ISC
 
 Files: src/include/colors.h
-Copyright: 2019 Markus Uhlin
+Copyright: 2019, 2026 Markus Uhlin
 License: ISC
 
 Files: src/interpreter.cpp
-Copyright: 2012-2024 Markus Uhlin
+Copyright: 2012-2026 Markus Uhlin
 License: ISC
 
 Files: src/network-openssl.c
-Copyright: 2016-2025 Markus Uhlin
+Copyright: 2016-2026 Markus Uhlin
 License: ISC
 
 Files: src/strcat.c
@@ -106,11 +106,11 @@ Copyright: 2021 Markus Uhlin
 License: ISC
 
 Files: src/swirc.1
-Copyright: 2016-2024 Markus Uhlin
+Copyright: 2016-2026 Markus Uhlin
 License: ISC
 
 Files: swirc.conf.5
-Copyright: 2018-2025 Markus Uhlin
+Copyright: 2018-2026 Markus Uhlin
 License: ISC
 
 Files: swirc.theme.5
@@ -118,7 +118,7 @@ Copyright: 2023-2024 Markus Uhlin
 License: ISC
 
 Files: debian/*
-Copyright: 2019-2025 Markus Uhlin <markus@nifty-networks.net>
+Copyright: 2019-2027 Markus Uhlin <markus@nifty-networks.net>
 License: ISC
 
 License: ISC
