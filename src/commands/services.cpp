@@ -46,18 +46,6 @@
 #include "services.h"
 #include "squery.h"
 
-static stringarray_t cs_cmds = {
-//lint -e786
-	cs_cmds_macro(--),
-//lint +e786
-};
-
-static stringarray_t ns_cmds = {
-//lint -e786
-	ns_cmds_macro(--),
-//lint +e786
-};
-
 class irc_service_cmd {
 	std::string	srv_host;
 	std::string	msg;
@@ -252,6 +240,11 @@ get_list(CSTRING search_var, stringarray_t array, const size_t size)
 PTEXTBUF
 get_list_of_matching_cs_cmds(CSTRING search_var)
 {
+	static stringarray_t cs_cmds = {
+		//lint -e786
+		cs_cmds_macro(--),
+		//lint +e786
+	};
 	PTEXTBUF matches = get_list(search_var, cs_cmds, ARRAY_SIZE(cs_cmds));
 
 	if (textbuf_size(matches) == 0) {
@@ -265,6 +258,11 @@ get_list_of_matching_cs_cmds(CSTRING search_var)
 PTEXTBUF
 get_list_of_matching_ns_cmds(CSTRING search_var)
 {
+	static stringarray_t ns_cmds = {
+		//lint -e786
+		ns_cmds_macro(--),
+		//lint +e786
+	};
 	PTEXTBUF matches = get_list(search_var, ns_cmds, ARRAY_SIZE(ns_cmds));
 
 	if (textbuf_size(matches) == 0) {
