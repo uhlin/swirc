@@ -31,6 +31,7 @@ bool	is_printable(const char *);
 bool	is_valid_filename(const char *);
 bool	is_valid_hostname(const char *);
 bool	is_valid_nickname(const char *);
+bool	is_valid_portnum(const char *, PREASON);
 bool	is_valid_real_name(const char *);
 bool	is_valid_username(const char *);
 bool	is_whitespace(const char *);

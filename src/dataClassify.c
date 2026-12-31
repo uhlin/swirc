@@ -1,5 +1,5 @@
 /* Data classification utilities
-   Copyright (C) 2012-2025 Markus Uhlin. All rights reserved.
+   Copyright (C) 2012-2026 Markus Uhlin. All rights reserved.
 
    Redistribution and use in source and binary forms, with or without
    modification, are permitted provided that the following conditions are met:
@@ -211,6 +211,51 @@ is_valid_nickname(const char *nickname)
 	for (const char *cp = &nickname[0]; *cp != '\0'; cp++) {
 		if (strchr(legal_index, *cp) == NULL)
 			return false;
+	}
+
+	return true;
+}
+
+bool
+is_valid_portnum(const char *portstr, PREASON errout)
+{
+	char		*ep = "";
+	const size_t	 MAXLEN = 10;
+	const long int	 MINPORT = 0;
+	const long int	 MAXPORT = 65535;
+	long int	 portnum = 0;
+
+	if (portstr == NULL || strcmp(portstr, "") == 0) {
+		(void) snprintf(errout->buf, sizeof errout->buf,
+		    "%s", "null or empty port string");
+		return false;
+	} else if (xstrnlen(portstr, MAXLEN + 1) > MAXLEN) {
+		(void) snprintf(errout->buf, sizeof errout->buf,
+		    "port string too long: max = " PRINT_SIZE,
+		    MAXLEN);
+		return false;
+	}
+
+	errno   = 0;
+	portnum = strtol(portstr, &ep, 10);
+
+	if (portstr[0] == '\0' || *ep != '\0') {
+		(void) snprintf(errout->buf, sizeof errout->buf,
+		    "%s", "port string not a number");
+		return false;
+	} else if (errno == ERANGE &&
+	    (portnum == LONG_MAX || portnum == LONG_MIN)) {
+		(void) snprintf(errout->buf, sizeof errout->buf,
+		    "%s", "strtol() overflow");
+		return false;
+	} else if (portnum < MINPORT) {
+		(void) snprintf(errout->buf, sizeof errout->buf,
+		    "too low port number: min = %ld", MINPORT);
+		return false;
+	} else if (portnum > MAXPORT) {
+		(void) snprintf(errout->buf, sizeof errout->buf,
+		    "too high port number: max = %ld", MAXPORT);
+		return false;
 	}
 
 	return true;
