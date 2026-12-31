@@ -17,6 +17,10 @@ typedef struct tagRANGE {
 	CSTRING comment;
 } RANGE, *PRANGE;
 
+typedef struct tagREASON {
+	char buf[1000];
+} REASON, *PREASON;
+
 __SWIRC_BEGIN_DECLS
 bool	is_alphabetic(const char *);
 bool	is_cjk(const wchar_t);
