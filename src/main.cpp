@@ -395,12 +395,22 @@ case_launched_by_toast_hook()
 static void
 case_connect()
 {
-	CSTRING		token[2];
-	auto		last = const_cast<STRING>("");
-	static bool	been_case = false;
+	CSTRING			token[2];
+	auto			last = const_cast<STRING>("");
+	constexpr size_t	MAXARG = 300;
+	static bool		been_case = false;
 
-	if (been_case)
+	if (been_case) {
 		DUP_OPTION_ERR('c');
+	} else if (g_option_arg == nullptr) {
+		sw_assert_not_reached();
+	} else if (xstrnlen(g_option_arg, MAXARG + 1) > MAXARG) {
+		err_quit("%s: error: too long connect string: max = "
+		    PRINT_SIZE, __func__, MAXARG);
+	} else if (!is_printable(g_option_arg)) {
+		err_quit("%s: error: arg contains non-printable chars",
+		    __func__);
+	}
 
 	token[0] = strtok_r(g_option_arg, ":", &last);
 	sw_assert(token[0] != nullptr);
@@ -408,8 +418,13 @@ case_connect()
 
 	if ((token[1] = strtok_r(nullptr, ":", &last)) == nullptr)
 		g_cmdline_opts->port = sw_strdup("6667");
-	else
+	else {
+		if (!is_numeric(token[1])) {
+			err_quit("%s: error: the port isn't a number: %s",
+			    __func__, token[1]);
+		}
 		g_cmdline_opts->port = sw_strdup(token[1]);
+	}
 
 	g_auto_connect = been_case = true;
 }
