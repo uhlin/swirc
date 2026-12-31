@@ -78,26 +78,6 @@ const char g_sasl_pass_allowed_chars[100] =
 static const size_t	password_min = 8;
 static const size_t	password_max = 200;
 
-static stringarray_t sasl_cmds = {
-	"keygen",
-	"pubkey",
-	"mechanism ",
-	"mechanism ecdsa-nist256p-challenge",
-	"mechanism external",
-	"mechanism plain",
-	"mechanism scram-sha-1",
-	"mechanism scram-sha-256",
-	"mechanism scram-sha-512",
-	"username ",
-	"password ",
-	"passwd_s ",
-	"set ",
-	"set on",
-	"set off",
-	"x509 ",
-	"x509 client.pem",
-};
-
 /*lint -sem(get_filepath, r_null) */
 static char *
 get_filepath(const bool is_public)
@@ -593,6 +573,25 @@ sign_decoded_data(EC_KEY *key, const uint8_t *data, int datalen, uint8_t **sig,
 PTEXTBUF
 get_list_of_matching_sasl_cmds(const char *search_var)
 {
+	static stringarray_t sasl_cmds = {
+		"keygen",
+		"pubkey",
+		"mechanism ",
+		"mechanism ecdsa-nist256p-challenge",
+		"mechanism external",
+		"mechanism plain",
+		"mechanism scram-sha-1",
+		"mechanism scram-sha-256",
+		"mechanism scram-sha-512",
+		"username ",
+		"password ",
+		"passwd_s ",
+		"set ",
+		"set on",
+		"set off",
+		"x509 ",
+		"x509 client.pem",
+	};
 	PTEXTBUF	matches = textbuf_new();
 	const size_t	varlen = strlen(search_var);
 
