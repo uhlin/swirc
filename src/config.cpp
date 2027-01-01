@@ -100,6 +100,7 @@ static struct tagConfDefValues {
 	{ "dcc_port",                  TYPE_INTEGER, 2, "8080" },
 	{ "dcc_upload_dir",            TYPE_STRING,  2, "" },
 
+	{ "ftp_check_host",            TYPE_BOOLEAN, 2, "yes" },
 	{ "ftp_cipher_suite",          TYPE_STRING,  1, "compat" },
 	{ "ftp_host",                  TYPE_STRING,  2, "" },
 	{ "ftp_port",                  TYPE_INTEGER, 2, "21" },
