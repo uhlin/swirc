@@ -2,7 +2,9 @@
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased] ##
-- Added option `ftp_self_signed_certs` (bool). Defaults to no.
+- Added the following options:
+  - `ftp_check_host` (bool). Defaults to **yes**.
+  - `ftp_self_signed_certs` (bool). Defaults to **no**.
 
 ## [3.6.0] - 2027-01-01 ##
 - **Added** FTPS (FTP secure) support for encrypted file transfers.
