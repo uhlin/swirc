@@ -1,9 +1,9 @@
 .\" -*- mode: nroff; -*-
 .\"
-.\" SPDX-FileCopyrightText: Copyright 2018-2026 Markus Uhlin
+.\" SPDX-FileCopyrightText: Copyright 2018-2027 Markus Uhlin
 .\" SPDX-License-Identifier: ISC
 .\"
-.Dd October 27, 2026
+.Dd January 1, 2027
 .Dt SWIRC.CONF 5
 .Os
 .Sh NAME
@@ -245,6 +245,13 @@ Turns the
 .Em extended-join
 IRCv3 feature on/off.
 .\" ----------------------------------------
+.\" FTP CHECK HOST
+.\" ----------------------------------------
+.It Sy ftp_check_host Pq Em bool
+On FTPS server login this setting, if on, post checks after TLS
+handshake that the certificate Subject Alternative Name (SAN) or
+Subject CommonName (CN) matches the server login hostname.
+.\" ----------------------------------------
 .\" FTP CIPHER SUITE
 .\" ----------------------------------------
 .It Sy ftp_cipher_suite Pq Em string
@@ -293,6 +300,12 @@ Explicit FTPS is used, which means
 initially starts a plain text connection and then upgrades the
 connection to a TLS connection ASAP.
 Both the control connection and the data connection are encrypted.
+.\" ----------------------------------------
+.\" FTP SELF SIGNED CERTS
+.\" ----------------------------------------
+.It Sy ftp_self_signed_certs Pq Em bool
+Allow self signed certificates?
+The default is \fBno\fP.
 .\" ----------------------------------------
 .\" FTP SSL REUSE
 .\" ----------------------------------------
