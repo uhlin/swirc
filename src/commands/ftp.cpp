@@ -532,7 +532,8 @@ ftp_ctl_conn::login(void)
 
 			if (SSL_connect(this->ssl) != VALUE_HANDSHAKE_OK)
 				throw std::runtime_error("TLS handshake error");
-			if (check_hostname(this->ssl, host, 0) ==
+			if (ftp::shall_check_host() &&
+			    check_hostname(this->ssl, host, 0) ==
 			    HOSTNAME_MISMATCH) {
 				throw std::runtime_error(_("Hostname checking "
 				    "failed!"));
@@ -2442,6 +2443,12 @@ ftp::send_printf(SOCKET sock, SSL *ssl, CSTRING fmt, ...) // NOLINT
 
 	free_and_null(&buffer);
 	return n_sent;
+}
+
+bool
+ftp::shall_check_host(void)
+{
+	return config_bool("ftp_check_host", true);
 }
 
 void

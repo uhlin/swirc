@@ -228,6 +228,7 @@ namespace ftp
 #elif defined(WIN32)
 	void		set_timeout(SOCKET, int, const DWORD);
 #endif
+	bool		shall_check_host(void);
 	void		shutdown_sock(SOCKET);
 	void		shutdown_ssl(SSL *) noexcept;
 	bool		ssl_reuse(void);
