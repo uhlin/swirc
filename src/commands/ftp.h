@@ -1,7 +1,7 @@
 #ifndef SRC_COMMANDS_FTP_H_
 #define SRC_COMMANDS_FTP_H_
 /* ftp.h
-   Copyright (C) 2024-2026 Markus Uhlin. All rights reserved.
+   Copyright (C) 2024-2027 Markus Uhlin. All rights reserved.
 
    Redistribution and use in source and binary forms, with or without
    modification, are permitted provided that the following conditions are met:
@@ -95,6 +95,11 @@ typedef int SOCKET;
 			err_log(0, "%s: incorrect command: '%s'", __func__,\
 			    name);\
 	} while (false)
+
+typedef enum {
+	HOSTNAME_MATCH,
+	HOSTNAME_MISMATCH
+} chkhost_res_t;
 
 __SWIRC_BEGIN_DECLS
 void	cmd_ftp(CSTRING);
