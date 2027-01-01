@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 - Added the following options:
   - `ftp_check_host` (bool). Defaults to **yes**.
   - `ftp_self_signed_certs` (bool). Defaults to **no**.
+- By adding the above options and its related code I fixed a few
+  problems pointed out to me by my [Debian](https://www.debian.org/)
+  sponsor.
 
 ## [3.6.0] - 2027-01-01 ##
 - **Added** FTPS (FTP secure) support for encrypted file transfers.
