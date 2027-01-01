@@ -1,3 +1,11 @@
+swirc (3.6.0-1) unstable; urgency=medium
+
+  * New upstream version. The new version comes with many improvements,
+    including FTPS support.
+  * Updated the debian/copyright file.
+
+ -- Markus Uhlin <markus@nifty-networks.net>  Fri, 01 Jan 2027 00:58:29 +0100
+
 swirc (3.5.9-1) unstable; urgency=medium
 
   * New upstream version.
