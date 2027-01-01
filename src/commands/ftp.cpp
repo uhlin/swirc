@@ -97,6 +97,29 @@ static constexpr int VALUE_HANDSHAKE_OK = 1;
 static void delete_data_conn(void);
 static void print_one_rep(const int, CSTRING);
 
+static chkhost_res_t
+check_hostname(SSL *p_ssl, CSTRING p_host, unsigned int p_flags)
+{
+	X509		*cert = nullptr;
+	chkhost_res_t	 res = HOSTNAME_MISMATCH;
+
+	if (p_ssl == nullptr ||
+	    (cert = SSL_get_peer_certificate(p_ssl)) == nullptr ||
+	    SSL_get_verify_result(p_ssl) != X509_V_OK ||
+	    p_host == nullptr ||
+	    strings_match(p_host, "")) {
+		if (cert)
+			X509_free(cert);
+		return HOSTNAME_MISMATCH;
+	}
+
+	res = (X509_check_host(cert, p_host, 0, p_flags, nullptr) > 0
+	    ? HOSTNAME_MATCH
+	    : HOSTNAME_MISMATCH);
+	X509_free(cert);
+	return res;
+}
+
 static bool
 recv_and_check_plain(struct network_recv_context *p_ctx, char *p_buf,
     size_t p_sz, CSTRING p_sep)
@@ -509,6 +532,11 @@ ftp_ctl_conn::login(void)
 
 			if (SSL_connect(this->ssl) != VALUE_HANDSHAKE_OK)
 				throw std::runtime_error("TLS handshake error");
+			if (check_hostname(this->ssl, host, 0) ==
+			    HOSTNAME_MISMATCH) {
+				throw std::runtime_error(_("Hostname checking "
+				    "failed!"));
+			}
 			if (ftp::ssl_reuse()) {
 				if (ftp::ctl_conn_sess)
 					SSL_SESSION_free(ftp::ctl_conn_sess);
